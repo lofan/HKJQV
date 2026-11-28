@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkForge — Markdown to HTML Converter</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Marked.js for Markdown Parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- DOMPurify for XSS Sanitization -->
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <!-- Highlight.js for Raw HTML & Code Block Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Typography & Rendered Markdown Styling */
+    .markdown-preview {
+      line-height: 1.7;
+      word-wrap: break-word;
+    }
+    .markdown-preview h1 {
+      font-size: 2em;
+      font-weight: 700;
+      margin-top: 0.5em;
+      margin-bottom: 0.6em;
+      padding-bottom: 0.3em;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .markdown-preview h2 {
+      font-size: 1.5em;
+      font-weight: 600;
+      margin-top: 1.25em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.25em;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .markdown-preview h3 {
+      font-size: 1.25em;
+      font-weight: 600;
+      margin-top: 1.1em;
+      margin-bottom: 0.4em;
+    }
+    .markdown-preview h4, .markdown-preview h5, .markdown-preview h6 {
+      font-weight: 600;
+      margin-top: 1em;
+      margin-bottom: 0.4em;
+    }
+    .markdown-preview p {
+      margin-bottom: 1em;
+    }
+    .markdown-preview a {
+      color: #3b82f6;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .markdown-preview a:hover {
+      color: #2563eb;
+    }
+    .markdown-preview ul {
+      list-style-type: disc;
+      padding-left: 1.75em;
+      margin-bottom: 1em;
+    }
+    .markdown-preview ol {
+      list-style-type: decimal;
+      padding-left: 1.75em;
+      margin-bottom: 1em;
+    }
+    .markdown-preview li {
+      margin-bottom: 0.25em;
+    }
+    .markdown-preview li > input[type="checkbox"] {
+      margin-right: 0.5em;
+      accent-color: #3b82f6;
+    }
+    .markdown-preview blockquote {
+      border-left: 4px solid #3b82f6;
+      padding: 0.5em 1em;
+      margin: 1em 0;
+      background-color: rgba(59, 130, 246, 0.06);
+      border-radius: 0 0.5rem 0.5rem 0;
+      font-style: italic;
+    }
+    .markdown-preview code:not(pre code) {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875em;
+      padding: 0.2em 0.4em;
+      border-radius: 0.375rem;
+      background-color: rgba(148, 163, 184, 0.2);
+    }
+    .markdown-preview pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 0.625rem;
+      overflow-x: auto;
+      margin-bottom: 1.25em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .markdown-preview table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.25em;
+      overflow: hidden;
+      border-radius: 0.5rem;
+    }
+    .markdown-preview th, .markdown-preview td {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+    }
+    .markdown-preview th {
+      background-color: rgba(148, 163, 184, 0.14);
+      font-weight: 600;
+    }
+    .markdown-preview hr {
+      border: 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      margin: 1.5em 0;
+    }
+    .markdown-preview img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 0.75em 0;
+    }
+
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation & Global Actions Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm font-mono font-bold text-base">
+          M↓
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none">MarkForge</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Markdown to HTML Studio</p>
+        </div>
+      </div>
+
+      <!-- Parsing Options & Theme Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- GFM Toggle -->
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs font-medium cursor-pointer select-none hover:border-slate-300 dark:hover:border-slate-600 transition">
+          <input type="checkbox" id="opt-gfm" checked class="rounded text-blue-600 focus:ring-blue-500 accent-blue-600" />
+          <span>GFM</span>
+        </label>
+
+        <!-- Line Breaks Toggle -->
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs font-medium cursor-pointer select-none hover:border-slate-300 dark:hover:border-slate-600 transition">
+          <input type="checkbox" id="opt-breaks" class="rounded text-blue-600 focus:ring-blue-500 accent-blue-600" />
+          <span>Line Breaks</span>
+        </label>
+
+        <!-- Upload File Button -->
+        <button id="btn-upload" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-medium transition shadow-2xs">
+          <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>Upload .md</span>
+        </button>
+        <input type="file" id="file-input" accept=".md,.markdown,.txt" class="hidden" />
+
+        <!-- Download .md Button -->
+        <button id="btn-download-md" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-medium transition shadow-2xs" title="Download Markdown source file">
+          <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="hidden md:inline">Download .md</span>
+          <span class="md:hidden">.md</span>
+        </button>
+
+        <!-- Download .html Dropdown / Action Group -->
+        <div class="relative inline-flex rounded-lg shadow-2xs" id="download-html-wrapper">
+          <button id="btn-download-html" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-l-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download .html</span>
+          </button>
+          <button id="btn-download-menu" type="button" aria-label="Download options" class="px-2 py-1.5 rounded-r-lg bg-blue-700 hover:bg-blue-800 text-white border-l border-blue-500 transition flex items-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Dropdown Menu for Export Type -->
+          <div id="download-dropdown" class="hidden absolute right-0 top-full mt-1.5 w-64 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg py-1.5 z-40">
+            <button type="button" data-export-mode="full" class="export-option w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-start gap-2.5 transition">
+              <span class="mt-0.5 text-blue-600 font-bold">✓</span>
+              <div>
+                <div class="font-semibold text-slate-900 dark:text-slate-100">Full Standalone HTML</div>
+                <div class="text-slate-500 dark:text-slate-400">Complete &lt;html&gt; document with clean embedded CSS</div>
+              </div>
+            </button>
+            <button type="button" data-export-mode="snippet" class="export-option w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-start gap-2.5 transition">
+              <span class="mt-0.5 text-transparent font-bold">✓</span>
+              <div>
+                <div class="font-semibold text-slate-900 dark:text-slate-100">HTML Snippet Only</div>
+                <div class="text-slate-500 dark:text-slate-400">Raw converted tags without &lt;head&gt; or &lt;body&gt;</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="btn-theme" type="button" aria-label="Toggle dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Split-Screen Editor & Preview -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 lg:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
+
+    <!-- LEFT PANE: Markdown Editor & Formatting Toolbar -->
+    <section id="editor-dropzone" class="relative flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden min-h-[460px] lg:h-[calc(100vh-118px)]">
+      <!-- Drag-and-Drop Overlay -->
+      <div id="drop-overlay" class="hidden absolute inset-0 z-20 bg-blue-600/10 dark:bg-blue-500/15 backdrop-blur-[2px] border-2 border-dashed border-blue-500 rounded-2xl flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+        <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-3 shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        </div>
+        <p class="text-base font-semibold text-blue-700 dark:text-blue-300">Drop your Markdown file here</p>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Supports .md, .markdown, and .txt files</p>
+      </div>
+
+      <!-- Editor Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
+        <!-- Formatting Buttons -->
+        <div class="flex flex-wrap items-center gap-1">
+          <button type="button" data-md-action="bold" title="Bold (Ctrl+B)" class="toolbar-btn p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 font-bold text-xs w-8 h-8 flex items-center justify-center transition">B</button>
+          <button type="button" data-md-action="italic" title="Italic (Ctrl+I)" class="toolbar-btn p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 italic font-serif text-sm w-8 h-8 flex items-center justify-center transition">I</button>
+          <button type="button" data-md-action="heading" title="Heading" class="toolbar-btn p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 font-semibold text-xs w-8 h-8 flex items-center justify-center transition">H2</button>
+          <span class="w-px h-4 bg-slate-300 dark:bg-slate-700 mx-0.5"></span>
+          <button type="button" data-md-action="link" title="Insert Link" class="toolbar-btn p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 w-8 h-8 flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </button>
+          <button type="button" data-md-action="code" title="Code Block" class="toolbar-btn p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 w-8 h-8 flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </button>
+          <button type="button" data-md-action="list" title="Bulleted List" class="toolbar-btn p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 w-8 h-8 flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <button type="button" data-md-action="table" title="Insert Table" class="toolbar-btn p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 w-8 h-8 flex items-center justify-center transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </div>
+
+        <!-- Quick Sample & Clear Actions -->
+        <div class="flex items-center gap-1.5">
+          <button id="btn-sample" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition">
+            Load Sample
+          </button>
+          <button id="btn-clear" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Markdown Textarea -->
+      <textarea
+        id="md-input"
+        spellcheck="false"
+        placeholder="Type or paste your Markdown here, or drag & drop a .md file..."
+        class="flex-1 w-full p-4 sm:p-5 bg-transparent resize-none focus:outline-none font-mono text-sm leading-relaxed text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600"
+      ></textarea>
+
+      <!-- Editor Footer Status Bar -->
+      <div class="px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span id="file-badge" class="truncate max-w-[200px] font-medium">untitled.md</span>
+        <div class="flex items-center gap-3 font-mono">
+          <span id="stat-words">0 words</span>
+          <span id="stat-chars">0 chars</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: Tabbed Rendered Preview & Raw HTML Code -->
+    <section class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden min-h-[460px] lg:h-[calc(100vh-118px)]">
+      <!-- Preview Header & Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80">
+        <!-- View Switcher Tabs -->
+        <div class="inline-flex p-0.5 rounded-xl bg-slate-200/70 dark:bg-slate-800" role="tablist">
+          <button id="tab-preview" type="button" role="tab" aria-selected="true" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs transition">
+            Rendered Preview
+          </button>
+          <button id="tab-raw" type="button" role="tab" aria-selected="false" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+            Raw HTML Code
+          </button>
+        </div>
+
+        <!-- Copy HTML Action -->
+        <button id="btn-copy-html" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white text-xs font-medium transition shadow-2xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>Copy HTML</span>
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: Rendered Preview -->
+      <div id="panel-preview" class="flex-1 overflow-y-auto p-5 sm:p-6 markdown-preview text-slate-800 dark:text-slate-200">
+        <!-- Sanitized HTML renders here -->
+      </div>
+
+      <!-- Tab Panel 2: Raw HTML Code -->
+      <div id="panel-raw" class="hidden flex-1 overflow-auto bg-[#0d1117] text-slate-100 p-4 sm:p-5">
+        <pre class="m-0 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-all"><code id="raw-html-output" class="language-xml"></code></pre>
+      </div>
+
+      <!-- Output Footer Status Bar -->
+      <div class="px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <span>Sanitized with DOMPurify</span>
+        <span id="stat-html-size" class="font-mono">0 bytes HTML</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Hidden textarea fallback for reliable iframe clipboard copying -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- State & Elements ---
+      const mdInput = document.getElementById('md-input');
+      const panelPreview = document.getElementById('panel-preview');
+      const panelRaw = document.getElementById('panel-raw');
+      const rawHtmlOutput = document.getElementById('raw-html-output');
+      const tabPreview = document.getElementById('tab-preview');
+      const tabRaw = document.getElementById('tab-raw');
+      const optGfm = document.getElementById('opt-gfm');
+      const optBreaks = document.getElementById('opt-breaks');
+      const fileInput = document.getElementById('file-input');
+      const dropzone = document.getElementById('editor-dropzone');
+      const dropOverlay = document.getElementById('drop-overlay');
+      const fileBadge = document.getElementById('file-badge');
+      const statWords = document.getElementById('stat-words');
+      const statChars = document.getElementById('stat-chars');
+      const statHtmlSize = document.getElementById('stat-html-size');
+      const downloadDropdown = document.getElementById('download-dropdown');
+
+      let currentFileName = 'document';
+      let currentCleanHtml = '';
+      let exportMode = 'full'; // 'full' | 'snippet'
+
+      // --- Sample Markdown Content ---
+      const SAMPLE_MARKDOWN = `# Welcome to MarkForge
+
+Convert **Markdown** files and notes into clean, semantic **HTML** in real time.
+
+## Key Capabilities
+
+- **Live Split-Screen Editing**: Write on the left, inspect rendered HTML or raw source on the right.
+- **Drag & Drop Support**: Drop any \`.md\` or \`.markdown\` file directly onto the editor pane.
+- **Safe Output**: Powered by \`marked.js\` and sanitized with \`DOMPurify\`.
+- **Flexible Exports**: Copy HTML snippets or download a standalone styled HTML page.
+
+### GitHub Flavored Markdown (GFM)
+
+- [x] Task lists & checkboxes
+- [x] Tables & strikethrough (~~deprecated~~)
+- [ ] Custom export workflows
+
+| Feature | Shortcut / Action | Output |
+| :--- | :---: | ---: |
+| Bold Text | \`**text**\` | <strong>Bold</strong> |
+| Italic Text | \`*text*\` | <em>Italic</em> |
+| Inline Code | \`\\\`code\\\`\` | <code>code</code> |
+
+### Code Block Example
+
+\`\`\`javascript
+function greet(name) {
+  const message = \`Hello, \${name}! Ready to convert Markdown?\`;
+  return message;
+}
+\`\`\`
+
+> "Simplicity is about subtracting the obvious and adding the meaningful." — John Maeda
+`;
+
+      // --- Toast Notification Helper ---
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const bgClass =
+          type === 'error'
+            ? 'bg-rose-600 text-white'
+            : 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium transform transition-all duration-200 translate-y-2 opacity-0 ${bgClass}`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-rose-200' : 'bg-emerald-400'}"></span>
+          <span>${message}</span>
+        `;
+
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 220);
+        }, 2600);
+      }
+
+      // --- Format Raw HTML with Indentation for Readability ---
+      function formatHtmlSnippet(html) {
+        if (!html.trim()) return '';
+        let formatted = '';
+        const reg = /(>)(<)(\/*)/g;
+        const xml = html.replace(reg, '$1\n$2$3');
+        let pad = 0;
+        xml.split('\n').forEach((node) => {
+          let indent = 0;
+          if (node.match(/.+<\/\w[^>]*>$/)) {
+            indent = 0;
+          } else if (node.match(/^<\/\w/)) {
+            if (pad !== 0) pad -= 1;
+          } else if (node.match(/^<\w([^>]*[^/])?>.*$/)) {
+            indent = 1;
+          } else {
+            indent = 0;
+          }
+          formatted += '  '.repeat(pad) + node + '\n';
+          pad += indent;
+        });
+        return formatted.trim();
+      }
+
+      // --- Core Markdown Conversion & UI Sync ---
+      function renderMarkdown() {
+        try {
+          const rawMd = mdInput.value || '';
+
+          // Configure marked options dynamically
+          marked.setOptions({
+            gfm: optGfm.checked,
+            breaks: optBreaks.checked,
+          });
+
+          const parsedHtml = marked.parse(rawMd);
+          currentCleanHtml = DOMPurify.sanitize(parsedHtml, {
+            ADD_ATTR: ['target', 'checked', 'disabled', 'type'],
+          });
+
+          // Update Rendered Preview
+          panelPreview.innerHTML = currentCleanHtml || '<p class="text-slate-400 dark:text-slate-600 italic">Nothing to preview yet. Start typing Markdown on the left...</p>';
+
+          // Update Raw HTML Code View with Syntax Highlighting
+          const prettyHtml = formatHtmlSnippet(currentCleanHtml);
+          rawHtmlOutput.textContent = prettyHtml;
+          delete rawHtmlOutput.dataset.highlighted;
+          if (window.hljs && prettyHtml) {
+            hljs.highlightElement(rawHtmlOutput);
+          }
+
+          // Update Statistics
+          const trimmed = rawMd.trim();
+          const words = trimmed ? trimmed.split(/\s+/).length : 0;
+          const chars = rawMd.length;
+          const bytes = new Blob([currentCleanHtml]).size;
+
+          statWords.textContent = `${words} ${words === 1 ? 'word' : 'words'}`;
+          statChars.textContent = `${chars} ${chars === 1 ? 'char' : 'chars'}`;
+          statHtmlSize.textContent = `${bytes.toLocaleString()} bytes HTML`;
+        } catch (err) {
+          console.error('Markdown conversion error:', err);
+          showToast('Error parsing Markdown content', 'error');
+        }
+      }
+
+      // --- Standalone HTML Document Wrapper ---
+      function buildStandaloneHtml(bodyContent, title) {
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${title.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      color: #1e293b;
+      max-width: 820px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+    h1, h2 { border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3em; }
+    a { color: #2563eb; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      padding: 0.2em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    blockquote {
+      border-left: 4px solid #3b82f6;
+      margin: 1rem 0;
+      padding: 0.5rem 1rem;
+      background: #eff6ff;
+      color: #334155;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.85rem; text-align: left; }
+    th { background: #f8fafc; }
+    img { max-width: 100%; height: auto; border-radius: 6px; }
+  </style>
+</head>
+<body>
+${bodyContent}
+</body>
+</html>`;
+      }
+
+      // --- Toolbar Text Insertion Helper ---
+      function insertMarkdownSyntax(action) {
+        const start = mdInput.selectionStart;
+        const end = mdInput.selectionEnd;
+        const selected = mdInput.value.substring(start, end);
+        let replacement = '';
+        let cursorOffset = 0;
+
+        switch (action) {
+          case 'bold':
+            replacement = `**${selected || 'bold text'}**`;
+            cursorOffset = selected ? replacement.length : 2;
+            break;
+          case 'italic':
+            replacement = `*${selected || 'italic text'}*`;
+            cursorOffset = selected ? replacement.length : 1;
+            break;
+          case 'heading':
+            replacement = `\n## ${selected || 'Section Heading'}\n`;
+            cursorOffset = replacement.length;
+            break;
+          case 'link':
+            replacement = `[${selected || 'Link Title'}](https://example.com)`;
+            cursorOffset = replacement.length;
+            break;
+          case 'code':
+            replacement = `\n\`\`\`javascript\n${selected || '// Your code here'}\n\`\`\`\n`;
+            cursorOffset = replacement.length;
+            break;
+          case 'list':
+            replacement = `\n- ${selected || 'List item 1'}\n- List item 2\n- List item 3\n`;
+            cursorOffset = replacement.length;
+            break;
+          case 'table':
+            replacement = `\n| Column 1 | Column 2 | Column 3 |\n| :--- | :---: | ---: |\n| Cell 1 | Cell 2 | Cell 3 |\n`;
+            cursorOffset = replacement.length;
+            break;
+        }
+
+        mdInput.focus();
+        mdInput.setRangeText(replacement, start, end, 'end');
+        if (!selected && (action === 'bold' || action === 'italic')) {
+          mdInput.selectionStart = start + cursorOffset;
+          mdInput.selectionEnd = start + replacement.length - cursorOffset;
+        }
+        renderMarkdown();
+      }
+
+      // --- File Loading Helper ---
+      function loadMarkdownFile(file) {
+        if (!file) return;
+        const validExt = /\.(md|markdown|txt)$/i.test(file.name);
+        if (!validExt) {
+          showToast('Please upload a .md, .markdown, or .txt file', 'error');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          mdInput.value = e.target.result || '';
+          currentFileName = file.name.replace(/\.[^/.]+$/, '');
+          fileBadge.textContent = file.name;
+          renderMarkdown();
+          showToast(`Loaded "${file.name}"`);
+        };
+        reader.onerror = () => {
+          showToast('Failed to read file', 'error');
+        };
+        reader.readAsText(file);
+      }
+
+      // --- Download Helper ---
+      function triggerDownload(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      // --- Clipboard Helper (iframe-safe) ---
+      function copyTextToClipboard(text) {
+        const helper = document.getElementById('clipboard-helper');
+        helper.value = text;
+        helper.select();
+        helper.setSelectionRange(0, 999999);
+        try {
+          const ok = document.execCommand('copy');
+          if (ok) {
+            showToast('HTML copied to clipboard!');
+          } else {
+            showToast('Unable to copy HTML', 'error');
+          }
+        } catch (err) {
+          showToast('Clipboard copy failed', 'error');
+        }
+        window.getSelection().removeAllRanges();
+      }
+
+      // --- Tab Switching ---
+      function switchTab(tab) {
+        const isPreview = tab === 'preview';
+        tabPreview.setAttribute('aria-selected', isPreview);
+        tabRaw.setAttribute('aria-selected', !isPreview);
+
+        if (isPreview) {
+          tabPreview.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs transition';
+          tabRaw.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+          panelPreview.classList.remove('hidden');
+          panelRaw.classList.add('hidden');
+        } else {
+          tabRaw.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs transition';
+          tabPreview.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+          panelRaw.classList.remove('hidden');
+          panelPreview.classList.add('hidden');
+        }
+      }
+
+      // --- Theme Management ---
+      function initTheme() {
+        const saved = localStorage.getItem('markforge-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved ? saved === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+        document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      }
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('markforge-theme', isDark ? 'dark' : 'light');
+        document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+        document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      });
+
+      // --- Event Listeners ---
+      mdInput.addEventListener('input', renderMarkdown);
+      optGfm.addEventListener('change', renderMarkdown);
+      optBreaks.addEventListener('change', renderMarkdown);
+
+      // Keyboard shortcuts inside editor
+      mdInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+          e.preventDefault();
+          insertMarkdownSyntax('bold');
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'i') {
+          e.preventDefault();
+          insertMarkdownSyntax('italic');
+        }
+      });
+
+      // Formatting Toolbar Buttons
+      document.querySelectorAll('.toolbar-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          insertMarkdownSyntax(btn.dataset.mdAction);
+        });
+      });
+
+      // Sample & Clear Buttons
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        mdInput.value = SAMPLE_MARKDOWN;
+        currentFileName = 'sample-guide';
+        fileBadge.textContent = 'sample-guide.md';
+        renderMarkdown();
+        showToast('Sample Markdown loaded');
+      });
+
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        mdInput.value = '';
+        currentFileName = 'untitled';
+        fileBadge.textContent = 'untitled.md';
+        renderMarkdown();
+        mdInput.focus();
+      });
+
+      // Tab Controls
+      tabPreview.addEventListener('click', () => switchTab('preview'));
+      tabRaw.addEventListener('click', () => switchTab('raw'));
+
+      // Copy HTML
+      document.getElementById('btn-copy-html').addEventListener('click', () => {
+        if (!currentCleanHtml.trim()) {
+          showToast('Nothing to copy yet', 'error');
+          return;
+        }
+        copyTextToClipboard(formatHtmlSnippet(currentCleanHtml));
+      });
+
+      // File Upload Button & Input
+      document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          loadMarkdownFile(e.target.files[0]);
+          fileInput.value = '';
+        }
+      });
+
+      // Drag-and-Drop Handlers
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.remove('hidden');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropOverlay.classList.add('hidden');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer?.files;
+        if (files && files[0]) {
+          loadMarkdownFile(files[0]);
+        }
+      });
+
+      // Download .md
+      document.getElementById('btn-download-md').addEventListener('click', () => {
+        triggerDownload(mdInput.value, `${currentFileName}.md`, 'text/markdown;charset=utf-8');
+        showToast(`Downloaded ${currentFileName}.md`);
+      });
+
+      // Download .html & Export Mode Dropdown
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        const formatted = formatHtmlSnippet(currentCleanHtml);
+        const content =
+          exportMode === 'full'
+            ? buildStandaloneHtml(formatted, currentFileName)
+            : formatted;
+        triggerDownload(content, `${currentFileName}.html`, 'text/html;charset=utf-8');
+        showToast(`Downloaded ${currentFileName}.html (${exportMode === 'full' ? 'Full Document' : 'Snippet'})`);
+      });
+
+      document.getElementById('btn-download-menu').addEventListener('click', (e) => {
+        e.stopPropagation();
+        downloadDropdown.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.export-option').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          exportMode = opt.dataset.exportMode;
+          document.querySelectorAll('.export-option').forEach((el) => {
+            const check = el.querySelector('span');
+            if (el.dataset.exportMode === exportMode) {
+              check.classList.remove('text-transparent');
+              check.classList.add('text-blue-600');
+            } else {
+              check.classList.add('text-transparent');
+              check.classList.remove('text-blue-600');
+            }
+          });
+          downloadDropdown.classList.add('hidden');
+          showToast(`Export format set to: ${exportMode === 'full' ? 'Full Standalone HTML' : 'HTML Snippet Only'}`);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('download-html-wrapper').contains(e.target)) {
+          downloadDropdown.classList.add('hidden');
+        }
+      });
+
+      // --- Initialize App ---
+      initTheme();
+      mdInput.value = SAMPLE_MARKDOWN;
+      currentFileName = 'sample-guide';
+      fileBadge.textContent = 'sample-guide.md';
+      renderMarkdown();
+    })();
+  </script>
+</body>
+</html>
