@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Engine Book Search</title>
+    <!-- Load Tailwind CSS as required for clean, responsive utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Main Container -->
+    <main class="w-full max-w-3xl mx-auto px-4 py-8 sm:py-14 flex-grow">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-8 sm:mb-10">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Multi-Engine Book Search
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+                Enter a book title, author, or ISBN to simultaneously open search tabs across Anna's Archive, Mobilism, and Amazon.
+            </p>
+        </header>
+
+        <!-- Search Card -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-8 mb-6">
+            
+            <!-- Status / Validation Banner (Replaces alert()) -->
+            <div id="statusBanner" class="hidden mb-5 rounded-xl p-3.5 text-sm flex items-start gap-3 transition-all" role="alert">
+                <span id="statusIcon" class="mt-0.5 shrink-0"></span>
+                <div id="statusMessage" class="flex-1"></div>
+            </div>
+
+            <!-- Search Input & Primary Action -->
+            <form id="searchForm" class="space-y-5" novalidate>
+                <div>
+                    <label for="bookInput" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                        Book Name, Author, or Keyword
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-grow">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="bookInput" 
+                                name="bookInput"
+                                placeholder="e.g. Thinking, Fast and Slow" 
+                                autocomplete="off"
+                                autofocus
+                                class="block w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 pl-10 pr-10 py-3.5 text-base text-slate-900 dark:text-white placeholder-slate-400 focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition"
+                            >
+                            <button 
+                                type="button" 
+                                id="clearInputBtn" 
+                                title="Clear input"
+                                class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            id="searchAllBtn"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold px-6 py-3.5 text-base shadow-sm shadow-indigo-500/20 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 transition shrink-0 cursor-pointer"
+                        >
+                            <span id="searchBtnText">Search All 3</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Target Search Engines Selection & Individual Launch -->
+                <div class="pt-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Target Engines
+                        </span>
+                        <button type="button" id="toggleAllEnginesBtn" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline p-1">
+                            Unselect All
+                        </button>
+                    </div>
+
+                    <div id="enginesContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <!-- Rendered dynamically via JS for synchronized state -->
+                    </div>
+                </div>
+            </form>
+
+            <!-- Pop-up Blocker Notice -->
+            <div class="mt-6 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 p-3.5 flex items-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div class="text-xs sm:text-sm text-amber-900 dark:text-amber-200/90 leading-relaxed">
+                    <strong class="font-semibold">Pop-up Blocker Tip:</strong> Browsers often block opening multiple tabs from a single click. If only 1 tab opens, click the <span class="underline decoration-amber-500/60">pop-up blocked icon</span> in your address bar and choose <strong>"Always allow pop-ups"</strong>, or click the individual links below.
+                </div>
+            </div>
+        </section>
+
+        <!-- Generated Direct Links Section (Appears after searching or typing) -->
+        <section id="generatedLinksSection" class="hidden bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 mb-6 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-base font-semibold text-slate-900 dark:text-white">
+                        Generated Search Links
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Query: <span id="activeQueryDisplay" class="font-medium text-slate-800 dark:text-slate-200"></span>
+                    </p>
+                </div>
+                <button 
+                    type="button" 
+                    id="reopenSelectedBtn"
+                    class="text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-3 py-2 rounded-lg transition cursor-pointer"
+                >
+                    Re-open Selected Tabs
+                </button>
+            </div>
+            <div id="generatedLinksList" class="space-y-2.5">
+                <!-- Direct clickable URLs injected here -->
+            </div>
+        </section>
+
+        <!-- Recent Search History Section -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Recent Book Searches
+                </h2>
+                <button 
+                    type="button" 
+                    id="clearHistoryBtn" 
+                    class="hidden text-xs text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition p-1 cursor-pointer"
+                >
+                    Clear History
+                </button>
+            </div>
+            
+            <div id="historyContainer" class="flex flex-wrap gap-2">
+                <!-- History pills rendered here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="w-full max-w-3xl mx-auto px-4 py-6 text-center text-xs text-slate-400 dark:text-slate-600">
+        Searches open directly in new browser tabs. Search history is saved locally in your browser.
+    </footer>
+
+    <script>
+        /**
+         * Configuration for the 3 target book search engines.
+         * Uses exact base URLs requested.
+         */
+        const SEARCH_ENGINES = [
+            {
+                id: 'annas',
+                name: "Anna's Archive",
+                subtitle: 'Shadow Library',
+                baseUrl: 'https://annas-archive.gl/search?q=',
+                badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
+                checked: true
+            },
+            {
+                id: 'mobilism',
+                name: 'Mobilism Forum',
+                subtitle: 'E-Book Releases',
+                baseUrl: 'https://forum.mobilism.org/search.php?keywords=',
+                badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-300',
+                checked: true
+            },
+            {
+                id: 'amazon',
+                name: 'Amazon Books',
+                subtitle: 'Store & Metadata',
+                baseUrl: 'https://www.amazon.com/s?k=',
+                badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
+                checked: true
+            }
+        ];
+
+        const STORAGE_KEY_HISTORY = 'book_multi_search_history_v1';
+        const STORAGE_KEY_ENGINES = 'book_multi_search_engines_v1';
+        const MAX_HISTORY_ITEMS = 12;
+
+        // DOM Elements
+        const searchForm = document.getElementById('searchForm');
+        const bookInput = document.getElementById('bookInput');
+        const clearInputBtn = document.getElementById('clearInputBtn');
+        const searchBtnText = document.getElementById('searchBtnText');
+        const enginesContainer = document.getElementById('enginesContainer');
+        const toggleAllEnginesBtn = document.getElementById('toggleAllEnginesBtn');
+        const statusBanner = document.getElementById('statusBanner');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusMessage = document.getElementById('statusMessage');
+        const generatedLinksSection = document.getElementById('generatedLinksSection');
+        const activeQueryDisplay = document.getElementById('activeQueryDisplay');
+        const generatedLinksList = document.getElementById('generatedLinksList');
+        const reopenSelectedBtn = document.getElementById('reopenSelectedBtn');
+        const historyContainer = document.getElementById('historyContainer');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+        let lastSearchedQuery = '';
+
+        /**
+         * Initialize application state on load
+         */
+        function init() {
+            loadEnginePreferences();
+            renderEngineCards();
+            updateSearchButtonLabel();
+            renderHistory();
+
+            // Event Listeners
+            searchForm.addEventListener('submit', handleFormSubmit);
+            
+            bookInput.addEventListener('input', () => {
+                clearInputBtn.classList.toggle('hidden', bookInput.value.length === 0);
+                if (bookInput.value.trim().length > 0) {
+                    hideStatus();
+                }
+            });
+
+            clearInputBtn.addEventListener('click', () => {
+                bookInput.value = '';
+                clearInputBtn.classList.add('hidden');
+                bookInput.focus();
+            });
+
+            toggleAllEnginesBtn.addEventListener('click', handleToggleAllEngines);
+            
+            reopenSelectedBtn.addEventListener('click', () => {
+                if (lastSearchedQuery) {
+                    executeMultiSearch(lastSearchedQuery, false);
+                }
+            });
+
+            clearHistoryBtn.addEventListener('click', clearSearchHistory);
+        }
+
+        /**
+         * Load saved checkbox preferences safely from localStorage
+         */
+        function loadEnginePreferences() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_ENGINES);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    SEARCH_ENGINES.forEach(engine => {
+                        if (typeof parsed[engine.id] === 'boolean') {
+                            engine.checked = parsed[engine.id];
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('Could not read engine preferences:', e);
+            }
+        }
+
+        /**
+         * Save checkbox preferences safely to localStorage
+         */
+        function saveEnginePreferences() {
+            try {
+                const state = {};
+                SEARCH_ENGINES.forEach(engine => {
+                    state[engine.id] = engine.checked;
+                });
+                localStorage.setItem(STORAGE_KEY_ENGINES, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Could not save engine preferences:', e);
+            }
+        }
+
+        /**
+         * Render the 3 engine cards with checkboxes and individual quick-launch buttons
+         */
+        function renderEngineCards() {
+            enginesContainer.innerHTML = '';
+
+            SEARCH_ENGINES.forEach(engine => {
+                const card = document.createElement('div');
+                card.className = `relative flex flex-col justify-between rounded-xl border p-3.5 transition ${
+                    engine.checked 
+                        ? 'border-indigo-500/70 bg-indigo-50/40 dark:bg-indigo-950/20 dark:border-indigo-500/50' 
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 opacity-75'
+                }`;
+
+                card.innerHTML = `
+                    <label class="flex items-start gap-3 cursor-pointer select-none">
+                        <input 
+                            type="checkbox" 
+                            data-engine-id="${engine.id}"
+                            ${engine.checked ? 'checked' : ''}
+                            class="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                        >
+                        <div class="min-w-0 flex-1">
+                            <div class="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                                ${engine.name}
+                            </div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                                ${engine.subtitle}
+                            </div>
+                        </div>
+                    </label>
+                    <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-700/60 flex justify-end">
+                        <button 
+                            type="button" 
+                            data-launch-id="${engine.id}"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 py-1 px-2 rounded-md hover:bg-indigo-100/60 dark:hover:bg-indigo-900/40 transition cursor-pointer"
+                            title="Open only ${engine.name} in a new tab"
+                        >
+                            <span>Quick Launch</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+
+                // Checkbox change handler
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                checkbox.addEventListener('change', (e) => {
+                    engine.checked = e.target.checked;
+                    saveEnginePreferences();
+                    renderEngineCards();
+                    updateSearchButtonLabel();
+                });
+
+                // Individual Quick Launch handler
+                const quickBtn = card.querySelector('button[data-launch-id]');
+                quickBtn.addEventListener('click', () => {
+                    const query = bookInput.value.trim();
+                    if (!query) {
+                        showStatus('warning', 'Please enter a book name first to launch a search.');
+                        bookInput.focus();
+                        return;
+                    }
+                    hideStatus();
+                    saveToHistory(query);
+                    renderGeneratedLinks(query);
+                    const url = buildSearchUrl(engine, query);
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                });
+
+                enginesContainer.appendChild(card);
+            });
+
+            // Update Select/Unselect All button text
+            const allChecked = SEARCH_ENGINES.every(e => e.checked);
+            toggleAllEnginesBtn.textContent = allChecked ? 'Unselect All' : 'Select All';
+        }
+
+        /**
+         * Toggle all engine checkboxes at once
+         */
+        function handleToggleAllEngines() {
+            const allChecked = SEARCH_ENGINES.every(e => e.checked);
+            const targetState = !allChecked;
+            SEARCH_ENGINES.forEach(e => e.checked = targetState);
+            saveEnginePreferences();
+            renderEngineCards();
+            updateSearchButtonLabel();
+        }
+
+        /**
+         * Dynamically update the primary submit button text based on selected engine count
+         */
+        function updateSearchButtonLabel() {
+            const count = SEARCH_ENGINES.filter(e => e.checked).length;
+            if (count === 3) {
+                searchBtnText.textContent = 'Search All 3';
+            } else if (count === 0) {
+                searchBtnText.textContent = 'Select an Engine';
+            } else {
+                searchBtnText.textContent = `Search ${count} Engine${count > 1 ? 's' : ''}`;
+            }
+        }
+
+        /**
+         * Build a properly encoded search URL for an engine
+         */
+        function buildSearchUrl(engine, query) {
+            return `${engine.baseUrl}${encodeURIComponent(query)}`;
+        }
+
+        /**
+         * Handle form submission (Enter key or button click)
+         */
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const query = bookInput.value.trim();
+
+            if (!query) {
+                showStatus('warning', 'Please enter a book title, author, or keyword before searching.');
+                bookInput.focus();
+                return;
+            }
+
+            const selectedEngines = SEARCH_ENGINES.filter(engine => engine.checked);
+            if (selectedEngines.length === 0) {
+                showStatus('warning', 'Please select at least one search engine checkbox below.');
+                return;
+            }
+
+            executeMultiSearch(query, true);
+        }
+
+        /**
+         * Open selected engines in separate tabs, detect pop-up blocking, and display direct URLs
+         */
+        function executeMultiSearch(query, recordHistory = true) {
+            lastSearchedQuery = query;
+            if (recordHistory) {
+                saveToHistory(query);
+            }
+
+            renderGeneratedLinks(query);
+
+            const selectedEngines = SEARCH_ENGINES.filter(engine => engine.checked);
+            let blockedCount = 0;
+            let openedCount = 0;
+
+            selectedEngines.forEach(engine => {
+                const url = buildSearchUrl(engine, query);
+                const newTab = window.open(url, '_blank', 'noopener,noreferrer');
+                
+                // If window.open returns null or undefined, the browser blocked the pop-up
+                if (!newTab || newTab.closed || typeof newTab.closed === 'undefined') {
+                    blockedCount++;
+                } else {
+                    openedCount++;
+                }
+            });
+
+            if (blockedCount > 0) {
+                showStatus(
+                    'blocked',
+                    `Opened ${openedCount} of ${selectedEngines.length} tabs. Your browser blocked ${blockedCount} pop-up tab${blockedCount > 1 ? 's' : ''}. Allow pop-ups for this page in your address bar, or click the individual links below.`
+                );
+            } else {
+                showStatus(
+                    'success',
+                    `Opened ${openedCount} search tab${openedCount > 1 ? 's' : ''} for "${escapeHtml(query)}".`
+                );
+            }
+        }
+
+        /**
+         * Render direct clickable links for all 3 engines so users can easily open any blocked tab
+         */
+        function renderGeneratedLinks(query) {
+            generatedLinksSection.classList.remove('hidden');
+            activeQueryDisplay.textContent = query;
+            generatedLinksList.innerHTML = '';
+
+            SEARCH_ENGINES.forEach(engine => {
+                const fullUrl = buildSearchUrl(engine, query);
+                
+                const row = document.createElement('a');
+                row.href = fullUrl;
+                row.target = '_blank';
+                row.rel = 'noopener noreferrer';
+                row.className = 'group flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-800/40 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 transition';
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-md ${engine.badgeColor}">
+                            ${engine.name}
+                        </span>
+                        <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 truncate font-mono">
+                            ${escapeHtml(fullUrl)}
+                        </span>
+                    </div>
+                    <span class="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
+                        Open
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </span>
+                `;
+
+                generatedLinksList.appendChild(row);
+            });
+        }
+
+        /**
+         * Manage Recent Search History in localStorage
+         */
+        function getHistory() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveToHistory(query) {
+            try {
+                let history = getHistory();
+                // Remove case-insensitive duplicates and prepend newest search
+                history = history.filter(item => item.toLowerCase() !== query.toLowerCase());
+                history.unshift(query);
+                if (history.length > MAX_HISTORY_ITEMS) {
+                    history = history.slice(0, MAX_HISTORY_ITEMS);
+                }
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+                renderHistory();
+            } catch (e) {
+                console.warn('Could not save search history:', e);
+            }
+        }
+
+        function removeHistoryItem(queryToRemove) {
+            try {
+                const history = getHistory().filter(item => item !== queryToRemove);
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+                renderHistory();
+            } catch (e) {
+                console.warn('Could not update search history:', e);
+            }
+        }
+
+        function clearSearchHistory() {
+            try {
+                localStorage.removeItem(STORAGE_KEY_HISTORY);
+                renderHistory();
+            } catch (e) {
+                console.warn('Could not clear search history:', e);
+            }
+        }
+
+        function renderHistory() {
+            const history = getHistory();
+            historyContainer.innerHTML = '';
+
+            if (history.length === 0) {
+                clearHistoryBtn.classList.add('hidden');
+                historyContainer.innerHTML = `
+                    <p class="text-xs text-slate-400 dark:text-slate-500 py-1">
+                        No recent searches yet. Your previous book searches will appear here for one-click re-launching.
+                    </p>
+                `;
+                return;
+            }
+
+            clearHistoryBtn.classList.remove('hidden');
+
+            history.forEach(item => {
+                const chip = document.createElement('div');
+                chip.className = 'inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition overflow-hidden';
+
+                const runBtn = document.createElement('button');
+                runBtn.type = 'button';
+                runBtn.className = 'pl-3.5 pr-2 py-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium cursor-pointer text-left';
+                runBtn.textContent = item;
+                runBtn.title = `Search "${item}" again`;
+                runBtn.addEventListener('click', () => {
+                    bookInput.value = item;
+                    clearInputBtn.classList.remove('hidden');
+                    const selectedEngines = SEARCH_ENGINES.filter(e => e.checked);
+                    if (selectedEngines.length === 0) {
+                        showStatus('warning', 'Please select at least one search engine checkbox above.');
+                        return;
+                    }
+                    executeMultiSearch(item, true);
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'pr-2.5 pl-1 py-1.5 text-slate-400 hover:text-rose-500 cursor-pointer';
+                delBtn.title = 'Remove from history';
+                delBtn.innerHTML = '&times;';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeHistoryItem(item);
+                });
+
+                chip.appendChild(runBtn);
+                chip.appendChild(delBtn);
+                historyContainer.appendChild(chip);
+            });
+        }
+
+        /**
+         * Custom status banner helpers (replaces alert())
+         */
+        function showStatus(type, message) {
+            statusBanner.classList.remove(
+                'hidden',
+                'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'dark:bg-emerald-950/40', 'dark:text-emerald-200', 'dark:border-emerald-800/60',
+                'bg-rose-50', 'text-rose-800', 'border-rose-200', 'dark:bg-rose-950/40', 'dark:text-rose-200', 'dark:border-rose-800/60',
+                'bg-amber-50', 'text-amber-800', 'border-amber-200', 'dark:bg-amber-950/40', 'dark:text-amber-200', 'dark:border-amber-800/60'
+            );
+            statusBanner.classList.add('border');
+
+            if (type === 'success') {
+                statusBanner.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'dark:bg-emerald-950/40', 'dark:text-emerald-200', 'dark:border-emerald-800/60');
+                statusIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            } else if (type === 'blocked') {
+                statusBanner.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200', 'dark:bg-rose-950/40', 'dark:text-rose-200', 'dark:border-rose-800/60');
+                statusIcon.innerHTML = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+            } else {
+                statusBanner.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200', 'dark:bg-amber-950/40', 'dark:text-amber-200', 'dark:border-amber-800/60');
+                statusIcon.innerHTML = `<svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            }
+
+            statusMessage.innerHTML = message;
+        }
+
+        function hideStatus() {
+            statusBanner.classList.add('hidden');
+        }
+
+        /**
+         * Safely escape HTML characters for user-provided strings
+         */
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Start the app
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
