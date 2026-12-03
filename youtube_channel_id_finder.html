@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Channel ID Finder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#0b0f17',
+            surface: '#131926',
+            surfaceHover: '#192234',
+            borderSubtle: '#1f2937',
+            crimson: {
+              DEFAULT: '#ff2a4b',
+              hover: '#e61e3e',
+              glow: 'rgba(255, 42, 75, 0.22)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-canvas text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-crimson/30 selection:text-white">
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-crimson/10 via-indigo-500/5 to-transparent blur-3xl -z-10"></div>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-1">
+    
+    <!-- Header Section -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-borderSubtle text-xs font-medium text-slate-300 mb-4 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+        Instant Resolver &bull; Zero API Key Required
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+        YouTube Channel ID Finder
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        Paste a YouTube channel URL, @handle, or custom link to get its permanent UC&hellip; channel ID. No account or API key needed.
+      </p>
+    </header>
+
+    <!-- Input Card -->
+    <section class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-xl shadow-black/30 mb-6">
+      <form id="lookupForm" class="space-y-4" novalidate>
+        <div>
+          <label for="channelInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+            Channel URL, @Handle, or UC ID
+          </label>
+          <div class="relative flex items-center">
+            <!-- Link Icon -->
+            <div class="pointer-events-none absolute left-3.5 text-slate-500">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+              </svg>
+            </div>
+            <input
+              id="channelInput"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="https://www.youtube.com/@handle, @handle, /c/custom, or /channel/UC..."
+              class="w-full bg-canvas/90 border border-borderSubtle focus:border-crimson focus:ring-2 focus:ring-crimson/25 rounded-xl pl-11 pr-10 py-3.5 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition"
+            />
+            <!-- Clear Icon Button inside input -->
+            <button
+              type="button"
+              id="clearInputBtn"
+              title="Clear input"
+              class="hidden absolute right-3 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Examples -->
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span class="text-xs text-slate-500 font-medium mr-0.5">Try examples:</span>
+          <button
+            type="button"
+            data-example="@MrBeast"
+            class="example-pill text-xs font-mono px-2.5 py-1.5 rounded-lg bg-canvas border border-borderSubtle text-slate-300 hover:text-white hover:border-slate-600 hover:bg-surfaceHover transition"
+          >
+            @MrBeast
+          </button>
+          <button
+            type="button"
+            data-example="https://www.youtube.com/@mkbhd"
+            class="example-pill text-xs font-mono px-2.5 py-1.5 rounded-lg bg-canvas border border-borderSubtle text-slate-300 hover:text-white hover:border-slate-600 hover:bg-surfaceHover transition"
+          >
+            youtube.com/@mkbhd
+          </button>
+          <button
+            type="button"
+            data-example="UCPFH6ngXbhtTFo-W6mFpskg"
+            class="example-pill text-xs font-mono px-2.5 py-1.5 rounded-lg bg-canvas border border-borderSubtle text-slate-300 hover:text-white hover:border-slate-600 hover:bg-surfaceHover transition"
+          >
+            UCPFH6ngXbhtTFo-W6mFpskg
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+          <button
+            type="submit"
+            id="findBtn"
+            class="flex-1 inline-flex items-center justify-center gap-2 bg-crimson hover:bg-crimson-hover active:scale-[0.99] text-white font-semibold text-sm sm:text-base px-5 py-3 rounded-xl shadow-lg shadow-crimson/20 transition disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <svg id="findBtnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <svg id="findBtnSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span id="findBtnText">Find Channel ID</span>
+          </button>
+          <button
+            type="button"
+            id="resetBtn"
+            class="sm:w-auto inline-flex items-center justify-center gap-1.5 bg-canvas hover:bg-surfaceHover border border-borderSubtle text-slate-300 hover:text-white font-medium text-sm px-4 py-3 rounded-xl transition"
+          >
+            Clear
+          </button>
+        </div>
+      </form>
+
+      <!-- Status / Resolution Progress Bar -->
+      <div id="statusBanner" class="hidden mt-4 px-3.5 py-2.5 rounded-xl bg-canvas border border-borderSubtle text-xs text-slate-300 flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+        <span id="statusText">Resolving YouTube handle via proxy cascade...</span>
+      </div>
+
+      <!-- Error / Graceful Fallback Alert -->
+      <div id="errorBox" class="hidden mt-4 p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-sm text-rose-200 space-y-2.5">
+        <div class="flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+          <div class="space-y-1">
+            <p id="errorTitle" class="font-semibold text-rose-100">Could not automatically resolve this URL</p>
+            <p id="errorMessage" class="text-xs text-rose-200/80 leading-relaxed"></p>
+          </div>
+        </div>
+        <div id="fallbackActions" class="hidden pt-1 flex flex-wrap items-center gap-2 pl-7">
+          <a
+            id="openTargetLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 text-rose-100 transition"
+          >
+            Open Channel Page
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+          <span class="text-xs text-rose-300/70">Then click Share &rarr; Copy channel ID, or paste the <code class="font-mono text-rose-200">/channel/UC...</code> URL here.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Card -->
+    <section id="resultsCard" class="bg-surface border border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-xl shadow-black/30 mb-6 transition-all">
+      <!-- Card Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-borderSubtle">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson shrink-0">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-semibold text-white">Resolved Channel Details</h2>
+              <span id="sampleBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                Sample Preview
+              </span>
+            </div>
+            <p id="channelTitleDisplay" class="text-xs text-slate-400 truncate mt-0.5">
+              Permanent UC identifier &amp; canonical endpoints
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="copyAllBtn"
+          class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-canvas hover:bg-surfaceHover border border-borderSubtle text-slate-200 hover:text-white transition"
+        >
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy All</span>
+        </button>
+      </div>
+
+      <!-- Primary 3 Output Rows (Matching User's Exact Requested Layout) -->
+      <div class="space-y-4">
+        
+        <!-- 1. Channel ID -->
+        <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-borderSubtle hover:border-slate-700 transition">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-medium text-slate-400 mb-1">Channel ID</div>
+              <div id="outChannelId" class="font-mono text-base sm:text-lg font-semibold text-white tracking-tight select-all break-all">
+                UCPFH6ngXbhtTFo-W6mFpskg
+              </div>
+            </div>
+            <button
+              type="button"
+              data-copy-target="outChannelId"
+              class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-xs font-medium text-slate-200 hover:text-white transition"
+            >
+              <span class="copy-icon">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Channel URL -->
+        <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-borderSubtle hover:border-slate-700 transition">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-medium text-slate-400 mb-1">Channel URL</div>
+              <a
+                id="outChannelUrl"
+                href="https://www.youtube.com/channel/UCPFH6ngXbhtTFo-W6mFpskg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs sm:text-sm text-sky-400 hover:text-sky-300 underline decoration-sky-400/30 hover:decoration-sky-300 underline-offset-4 break-all transition"
+              >
+                https://www.youtube.com/channel/UCPFH6ngXbhtTFo-W6mFpskg
+              </a>
+            </div>
+            <button
+              type="button"
+              data-copy-target="outChannelUrl"
+              class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-xs font-medium text-slate-200 hover:text-white transition"
+            >
+              <span class="copy-icon">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. RSS feed for this channel -->
+        <div class="p-3.5 sm:p-4 rounded-xl bg-canvas border border-borderSubtle hover:border-slate-700 transition">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-medium text-slate-400">RSS feed for this channel</span>
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">XML</span>
+              </div>
+              <a
+                id="outRssUrl"
+                href="https://www.youtube.com/feeds/videos.xml?channel_id=UCPFH6ngXbhtTFo-W6mFpskg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs sm:text-sm text-amber-300/90 hover:text-amber-200 underline decoration-amber-400/30 hover:decoration-amber-300 underline-offset-4 break-all transition"
+              >
+                https://www.youtube.com/feeds/videos.xml?channel_id=UCPFH6ngXbhtTFo-W6mFpskg
+              </a>
+            </div>
+            <button
+              type="button"
+              data-copy-target="outRssUrl"
+              class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-xs font-medium text-slate-200 hover:text-white transition"
+            >
+              <span class="copy-icon">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bonus Compact Row: All Uploads Playlist URL -->
+        <div class="pt-3 border-t border-borderSubtle/80">
+          <div class="p-3 rounded-xl bg-canvas/60 border border-borderSubtle/70 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="text-[11px] font-medium text-slate-400">All Uploads Playlist URL</span>
+                <span class="text-[10px] text-slate-500 font-mono">(UC &rarr; UU)</span>
+              </div>
+              <a
+                id="outUploadsUrl"
+                href="https://www.youtube.com/playlist?list=UUPFH6ngXbhtTFo-W6mFpskg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs text-slate-300 hover:text-white underline decoration-slate-600 hover:decoration-slate-400 underline-offset-4 break-all transition"
+              >
+                https://www.youtube.com/playlist?list=UUPFH6ngXbhtTFo-W6mFpskg
+              </a>
+            </div>
+            <button
+              type="button"
+              data-copy-target="outUploadsUrl"
+              class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSubtle text-xs font-medium text-slate-300 hover:text-white transition"
+            >
+              <span class="copy-icon">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Recent Lookup History -->
+    <section id="historySection" class="hidden bg-surface/70 border border-borderSubtle rounded-2xl p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-3.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Recent Lookups
+        </h3>
+        <button
+          type="button"
+          id="clearHistoryBtn"
+          class="text-xs text-slate-500 hover:text-rose-400 transition"
+        >
+          Clear History
+        </button>
+      </div>
+      <div id="historyList" class="divide-y divide-borderSubtle/70"></div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="text-center py-6 px-4 text-xs text-slate-500">
+    Permanent YouTube IDs always begin with <code class="font-mono text-slate-400">UC</code> followed by 22 Base64URL characters.
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-200 bg-slate-900 border border-slate-700 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+    </svg>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // DOM References & Constants
+      // =========================================================================
+      const STORAGE_KEY = 'yt_channel_id_finder_history_v1';
+      const MAX_HISTORY = 8;
+
+      const lookupForm = document.getElementById('lookupForm');
+      const channelInput = document.getElementById('channelInput');
+      const clearInputBtn = document.getElementById('clearInputBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const findBtn = document.getElementById('findBtn');
+      const findBtnIcon = document.getElementById('findBtnIcon');
+      const findBtnSpinner = document.getElementById('findBtnSpinner');
+      const findBtnText = document.getElementById('findBtnText');
+
+      const statusBanner = document.getElementById('statusBanner');
+      const statusText = document.getElementById('statusText');
+      const errorBox = document.getElementById('errorBox');
+      const errorTitle = document.getElementById('errorTitle');
+      const errorMessage = document.getElementById('errorMessage');
+      const fallbackActions = document.getElementById('fallbackActions');
+      const openTargetLink = document.getElementById('openTargetLink');
+
+      const sampleBadge = document.getElementById('sampleBadge');
+      const channelTitleDisplay = document.getElementById('channelTitleDisplay');
+      const outChannelId = document.getElementById('outChannelId');
+      const outChannelUrl = document.getElementById('outChannelUrl');
+      const outRssUrl = document.getElementById('outRssUrl');
+      const outUploadsUrl = document.getElementById('outUploadsUrl');
+      const copyAllBtn = document.getElementById('copyAllBtn');
+
+      const historySection = document.getElementById('historySection');
+      const historyList = document.getElementById('historyList');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      // =========================================================================
+      // Utility: Clipboard Copy with iFrame-safe Fallback
+      // =========================================================================
+      function copyTextToClipboard(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) return true;
+        } catch (err) {
+          // Fallback below if execCommand fails
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+          return true;
+        }
+        return false;
+      }
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.remove('translate-y-4', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-4', 'opacity-0');
+        }, 2200);
+      }
+
+      // =========================================================================
+      // 1. Local Parsing & Normalization Logic
+      // =========================================================================
+      function parseInputLocally(rawInput) {
+        const trimmed = (rawInput || '').trim();
+        if (!trimmed) {
+          return { type: 'empty' };
+        }
+
+        // Direct 24-character UC... Channel ID
+        const bareIdMatch = trimmed.match(/^(UC[a-zA-Z0-9_-]{22})$/);
+        if (bareIdMatch) {
+          return {
+            type: 'direct',
+            channelId: bareIdMatch[1],
+            normalizedUrl: `https://www.youtube.com/channel/${bareIdMatch[1]}`,
+          };
+        }
+
+        // Normalize string into a valid YouTube URL
+        let candidate = trimmed;
+
+        // If user entered "@handle" or "@handle/videos"
+        if (candidate.startsWith('@')) {
+          candidate = `https://www.youtube.com/${candidate}`;
+        } else if (!/^https?:\/\//i.test(candidate)) {
+          // Handle inputs like "youtube.com/@handle", "www.youtube.com/c/name", or "c/name"
+          if (/^(www\.|m\.)?youtube\.com\//i.test(candidate)) {
+            candidate = `https://${candidate}`;
+          } else if (/^(channel\/|c\/|user\/)/i.test(candidate)) {
+            candidate = `https://www.youtube.com/${candidate}`;
+          } else if (/^[a-zA-Z0-9._-]+$/.test(candidate)) {
+            // Bare custom slug or handle without '@'
+            candidate = `https://www.youtube.com/@${candidate}`;
+          } else {
+            candidate = `https://${candidate}`;
+          }
+        }
+
+        let urlObj;
+        try {
+          urlObj = new URL(candidate);
+        } catch (e) {
+          return { type: 'invalid', reason: 'Please enter a valid YouTube channel URL, @handle, or 24-character UC channel ID.' };
+        }
+
+        const hostname = urlObj.hostname.toLowerCase();
+        const isYouTubeDomain =
+          hostname === 'youtube.com' ||
+          hostname === 'www.youtube.com' ||
+          hostname === 'm.youtube.com' ||
+          hostname === 'music.youtube.com';
+
+        if (!isYouTubeDomain) {
+          return { type: 'invalid', reason: 'That link does not appear to be a YouTube URL. Try pasting a youtube.com/@handle or /channel/UC... link.' };
+        }
+
+        // Check if URL already contains /channel/UC...
+        const channelPathMatch = urlObj.pathname.match(/\/channel\/(UC[a-zA-Z0-9_-]{22})/i);
+        if (channelPathMatch) {
+          // Preserve exact casing of the 24-char ID from original pathname
+          const exactMatch = urlObj.pathname.match(/\/channel\/(UC[a-zA-Z0-9_-]{22})/);
+          const extractedId = exactMatch ? exactMatch[1] : channelPathMatch[1];
+          return {
+            type: 'direct',
+            channelId: extractedId,
+            normalizedUrl: `https://www.youtube.com/channel/${extractedId}`,
+          };
+        }
+
+        // Strip trailing tab segments (/videos, /shorts, /streams, /playlists, /community, /about, /featured, /live)
+        let cleanPath = urlObj.pathname.replace(/\/+$/, '');
+        cleanPath = cleanPath.replace(/\/(featured|videos|shorts|streams|live|podcasts|playlists|community|channels|about|search)$/i, '');
+
+        if (!cleanPath || cleanPath === '/') {
+          return { type: 'invalid', reason: 'Please include a specific channel path (e.g., /@handle, /c/custom, or /channel/UC...).' };
+        }
+
+        // Reject video watch/shorts URLs with a helpful hint
+        if (cleanPath === '/watch' || cleanPath.startsWith('/shorts/')) {
+          return {
+            type: 'invalid',
+            reason: 'You pasted a video URL rather than a channel URL. Click the channel name on YouTube to copy its @handle or channel link.'
+          };
+        }
+
+        const normalizedUrl = `https://www.youtube.com${cleanPath}`;
+        return {
+          type: 'network',
+          normalizedUrl,
+          displayQuery: cleanPath.startsWith('/@') ? cleanPath.slice(1) : normalizedUrl,
+        };
+      }
+
+      // =========================================================================
+      // 2. HTML Extraction & Multi-Proxy Resolution Cascade
+      // =========================================================================
+      function extractChannelMetadataFromHtml(html) {
+        if (!html || typeof html !== 'string') return null;
+
+        let channelId = null;
+
+        // Priority A: <link rel="canonical" href="https://www.youtube.com/channel/UC...">
+        const canonicalMatch =
+          html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']https?:\/\/(?:www\.)?youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})["']/i) ||
+          html.match(/<link[^>]+href=["']https?:\/\/(?:www\.)?youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})["'][^>]+rel=["']canonical["']/i);
+        if (canonicalMatch) {
+          channelId = canonicalMatch[1];
+        }
+
+        // Priority B: <meta property="og:url" content="https://www.youtube.com/channel/UC...">
+        if (!channelId) {
+          const ogUrlMatch =
+            html.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']https?:\/\/(?:www\.)?youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})["']/i) ||
+            html.match(/<meta[^>]+content=["']https?:\/\/(?:www\.)?youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})["'][^>]+property=["']og:url["']/i);
+          if (ogUrlMatch) {
+            channelId = ogUrlMatch[1];
+          }
+        }
+
+        // Priority C: ytInitialData / channelMetadataRenderer ("externalId" or "channelId" or "browseId")
+        if (!channelId) {
+          const jsonIdMatch = html.match(/"(?:externalId|channelId|browseId)"\s*:\s*"(UC[a-zA-Z0-9_-]{22})"/);
+          if (jsonIdMatch) {
+            channelId = jsonIdMatch[1];
+          }
+        }
+
+        if (!channelId) return null;
+
+        // Extract Channel Title if present
+        let title = '';
+        const ogTitleMatch =
+          html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) ||
+          html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i);
+
+        if (ogTitleMatch && ogTitleMatch[1]) {
+          title = decodeHtmlEntities(ogTitleMatch[1]).trim();
+        } else {
+          const titleTagMatch = html.match(/<title>([^<]+)<\/title>/i);
+          if (titleTagMatch && titleTagMatch[1]) {
+            title = decodeHtmlEntities(titleTagMatch[1]).replace(/\s*-\s*YouTube\s*$/i, '').trim();
+          }
+        }
+
+        return { channelId, title };
+      }
+
+      function decodeHtmlEntities(str) {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = str;
+        return txt.value;
+      }
+
+      async function fetchWithTimeout(url, timeoutMs = 9500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await fetch(url, { signal: controller.signal });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          return response;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function resolveViaProxyCascade(targetUrl) {
+        const encoded = encodeURIComponent(targetUrl);
+
+        const proxies = [
+          {
+            name: 'AllOrigins',
+            fetchHtml: async () => {
+              const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encoded}`, 9000);
+              const data = await res.json();
+              return data && data.contents ? data.contents : '';
+            }
+          },
+          {
+            name: 'CorsProxy.io',
+            fetchHtml: async () => {
+              const res = await fetchWithTimeout(`https://corsproxy.io/?${encoded}`, 9000);
+              return await res.text();
+            }
+          },
+          {
+            name: 'CodeTabs',
+            fetchHtml: async () => {
+              const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encoded}`, 9500);
+              return await res.text();
+            }
+          }
+        ];
+
+        for (let i = 0; i < proxies.length; i++) {
+          const proxy = proxies[i];
+          setStatus(`Resolving channel page (source ${i + 1}/${proxies.length}: ${proxy.name})...`);
+          try {
+            const html = await proxy.fetchHtml();
+            const extracted = extractChannelMetadataFromHtml(html);
+            if (extracted && extracted.channelId) {
+              return extracted;
+            }
+          } catch (err) {
+            // Continue to next proxy in cascade
+          }
+        }
+
+        throw new Error('ALL_PROXIES_FAILED');
+      }
+
+      // =========================================================================
+      // UI State & Rendering
+      // =========================================================================
+      function setLoading(isLoading) {
+        findBtn.disabled = isLoading;
+        if (isLoading) {
+          findBtnIcon.classList.add('hidden');
+          findBtnSpinner.classList.remove('hidden');
+          findBtnText.textContent = 'Resolving...';
+        } else {
+          findBtnIcon.classList.remove('hidden');
+          findBtnSpinner.classList.add('hidden');
+          findBtnText.textContent = 'Find Channel ID';
+        }
+      }
+
+      function setStatus(message) {
+        if (!message) {
+          statusBanner.classList.add('hidden');
+          return;
+        }
+        statusText.textContent = message;
+        statusBanner.classList.remove('hidden');
+      }
+
+      function showError(title, message, targetUrl = null) {
+        errorTitle.textContent = title;
+        errorMessage.textContent = message;
+        if (targetUrl) {
+          openTargetLink.href = targetUrl;
+          fallbackActions.classList.remove('hidden');
+        } else {
+          fallbackActions.classList.add('hidden');
+        }
+        errorBox.classList.remove('hidden');
+      }
+
+      function hideError() {
+        errorBox.classList.add('hidden');
+        fallbackActions.classList.add('hidden');
+      }
+
+      function renderResult({ channelId, title = '', queryLabel = '', isSample = false }) {
+        const channelUrl = `https://www.youtube.com/channel/${channelId}`;
+        const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+        const uploadsPlaylistId = `UU${channelId.slice(2)}`;
+        const uploadsUrl = `https://www.youtube.com/playlist?list=${uploadsPlaylistId}`;
+
+        outChannelId.textContent = channelId;
+
+        outChannelUrl.textContent = channelUrl;
+        outChannelUrl.href = channelUrl;
+
+        outRssUrl.textContent = rssUrl;
+        outRssUrl.href = rssUrl;
+
+        outUploadsUrl.textContent = uploadsUrl;
+        outUploadsUrl.href = uploadsUrl;
+
+        if (isSample) {
+          sampleBadge.textContent = 'Sample Preview';
+          sampleBadge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+          channelTitleDisplay.textContent = 'Permanent UC identifier & canonical endpoints';
+        } else {
+          sampleBadge.textContent = 'Verified UC ID';
+          sampleBadge.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          if (title) {
+            channelTitleDisplay.textContent = queryLabel && queryLabel !== title
+              ? `${title} (${queryLabel})`
+              : title;
+          } else if (queryLabel) {
+            channelTitleDisplay.textContent = `Resolved from ${queryLabel}`;
+          } else {
+            channelTitleDisplay.textContent = 'Permanent UC identifier & canonical endpoints';
+          }
+        }
+      }
+
+      // =========================================================================
+      // LocalStorage History Management
+      // =========================================================================
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveToHistory(entry) {
+        try {
+          const existing = loadHistory().filter((item) => item.channelId !== entry.channelId);
+          existing.unshift({
+            channelId: entry.channelId,
+            title: entry.title || '',
+            query: entry.query || entry.channelId,
+            timestamp: Date.now()
+          });
+          const trimmed = existing.slice(0, MAX_HISTORY);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+          renderHistory();
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function renderHistory() {
+        const items = loadHistory();
+        if (!items.length) {
+          historySection.classList.add('hidden');
+          return;
+        }
+        historySection.classList.remove('hidden');
+        historyList.innerHTML = '';
+
+        items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'py-2.5 flex items-center justify-between gap-3 group';
+
+          const infoBtn = document.createElement('button');
+          infoBtn.type = 'button';
+          infoBtn.className = 'min-w-0 flex-1 text-left flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 hover:text-white transition';
+          infoBtn.innerHTML = `
+            <span class="font-mono text-xs sm:text-sm text-slate-200 group-hover:text-crimson transition truncate">${escapeHtml(item.channelId)}</span>
+            <span class="text-xs text-slate-500 truncate">${escapeHtml(item.title || item.query)}</span>
+          `;
+          infoBtn.addEventListener('click', () => {
+            channelInput.value = item.query || item.channelId;
+            updateClearButtonVisibility();
+            hideError();
+            setStatus('');
+            renderResult({
+              channelId: item.channelId,
+              title: item.title,
+              queryLabel: item.query,
+              isSample: false
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+
+          const quickCopyBtn = document.createElement('button');
+          quickCopyBtn.type = 'button';
+          quickCopyBtn.className = 'shrink-0 text-xs font-medium px-2.5 py-1 rounded-lg bg-canvas hover:bg-surfaceHover border border-borderSubtle text-slate-400 hover:text-white transition';
+          quickCopyBtn.textContent = 'Copy ID';
+          quickCopyBtn.addEventListener('click', () => {
+            copyTextToClipboard(item.channelId);
+            showToast(`Copied ${item.channelId}`);
+          });
+
+          row.appendChild(infoBtn);
+          row.appendChild(quickCopyBtn);
+          historyList.appendChild(row);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // =========================================================================
+      // Main Lookup Handler
+      // =========================================================================
+      async function handleLookup(rawValue) {
+        hideError();
+        setStatus('');
+
+        const parsed = parseInputLocally(rawValue);
+
+        if (parsed.type === 'empty') {
+          showError('Input required', 'Paste a YouTube channel URL, @handle, custom /c/ link, or UC... ID to look up.');
+          channelInput.focus();
+          return;
+        }
+
+        if (parsed.type === 'invalid') {
+          showError('Invalid YouTube channel link', parsed.reason);
+          return;
+        }
+
+        if (parsed.type === 'direct') {
+          renderResult({
+            channelId: parsed.channelId,
+            queryLabel: parsed.channelId,
+            isSample: false
+          });
+          saveToHistory({
+            channelId: parsed.channelId,
+            query: rawValue.trim()
+          });
+          showToast('Channel ID extracted!');
+          return;
+        }
+
+        // Network resolution needed
+        setLoading(true);
+        try {
+          const resolved = await resolveViaProxyCascade(parsed.normalizedUrl);
+          setStatus('');
+          renderResult({
+            channelId: resolved.channelId,
+            title: resolved.title,
+            queryLabel: parsed.displayQuery,
+            isSample: false
+          });
+          saveToHistory({
+            channelId: resolved.channelId,
+            title: resolved.title,
+            query: parsed.displayQuery
+          });
+          showToast('Channel ID resolved!');
+        } catch (err) {
+          setStatus('');
+          showError(
+            'Unable to fetch channel metadata automatically',
+            'Public CORS proxies were temporarily rate-limited or blocked by YouTube for this handle. You can open the channel page directly below, click "more" in the description → "Share channel" → "Copy channel ID", or paste the /channel/UC... URL here.',
+            parsed.normalizedUrl
+          );
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      // =========================================================================
+      // Event Listeners
+      // =========================================================================
+      lookupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleLookup(channelInput.value);
+      });
+
+      function updateClearButtonVisibility() {
+        if (channelInput.value.trim().length > 0) {
+          clearInputBtn.classList.remove('hidden');
+        } else {
+          clearInputBtn.classList.add('hidden');
+        }
+      }
+
+      channelInput.addEventListener('input', updateClearButtonVisibility);
+
+      clearInputBtn.addEventListener('click', () => {
+        channelInput.value = '';
+        updateClearButtonVisibility();
+        hideError();
+        setStatus('');
+        channelInput.focus();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        channelInput.value = '';
+        updateClearButtonVisibility();
+        hideError();
+        setStatus('');
+        renderResult({
+          channelId: 'UCPFH6ngXbhtTFo-W6mFpskg',
+          isSample: true
+        });
+        channelInput.focus();
+      });
+
+      // Quick Example Pills
+      document.querySelectorAll('.example-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const sampleValue = pill.getAttribute('data-example');
+          channelInput.value = sampleValue;
+          updateClearButtonVisibility();
+          handleLookup(sampleValue);
+        });
+      });
+
+      // Individual Row Copy Buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+
+          const textToCopy = targetEl.textContent.trim();
+          copyTextToClipboard(textToCopy);
+
+          const labelEl = btn.querySelector('.copy-label');
+          const iconEl = btn.querySelector('.copy-icon');
+          const originalLabel = labelEl.textContent;
+          const originalIcon = iconEl.innerHTML;
+
+          labelEl.textContent = 'Copied!';
+          iconEl.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          `;
+          btn.classList.add('border-emerald-500/40', 'text-emerald-300');
+
+          setTimeout(() => {
+            labelEl.textContent = originalLabel;
+            iconEl.innerHTML = originalIcon;
+            btn.classList.remove('border-emerald-500/40', 'text-emerald-300');
+          }, 1800);
+        });
+      });
+
+      // Copy All Button
+      copyAllBtn.addEventListener('click', () => {
+        const id = outChannelId.textContent.trim();
+        const url = outChannelUrl.textContent.trim();
+        const rss = outRssUrl.textContent.trim();
+        const formatted = [
+          'Channel ID',
+          id,
+          '',
+          'Channel URL',
+          url,
+          '',
+          'RSS feed for this channel',
+          rss
+        ].join('\n');
+
+        copyTextToClipboard(formatted);
+        showToast('Copied Channel ID, URL, and RSS feed!');
+      });
+
+      // Clear History
+      clearHistoryBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        renderHistory();
+        showToast('Lookup history cleared');
+      });
+
+      // Initialize History on Load
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
