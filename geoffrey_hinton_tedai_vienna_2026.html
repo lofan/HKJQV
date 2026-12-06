@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geoffrey Hinton TEDAI Vienna 2026｜廣東話深度拆解與導覽</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            ted: {
+              DEFAULT: '#E62B1E',
+              dark: '#B81D13',
+              light: '#FF4B3E',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-feature-settings: "kern" 1;
+      text-rendering: optimizeLegibility;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-ted/20 selection:text-ted">
+
+  <!-- Top Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-slate-200/60 dark:bg-slate-800/60">
+    <div id="readingProgress" class="h-full bg-ted transition-all duration-150 ease-out" style="width: 0%;"></div>
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobileMenuBtn" aria-label="開啟導覽目錄" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <a href="#top" class="flex items-center gap-2.5 truncate">
+            <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-ted text-white font-black text-xs tracking-wider shrink-0">TEDAI</span>
+            <span class="font-bold text-sm sm:text-base truncate text-slate-900 dark:text-white">Geoffrey Hinton 訪談拆解</span>
+          </a>
+        </div>
+
+        <!-- Global Search Input -->
+        <div class="flex-1 max-w-md mx-2">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="globalSearch"
+              type="text"
+              placeholder="搜尋關鍵詞或時間點（如：稜鏡、2040、Jensen）..."
+              class="w-full pl-9 pr-8 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-ted/50 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition text-slate-800 dark:text-slate-100 placeholder-slate-400"
+            />
+            <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold px-1">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Controls: Video Link + Dark Mode Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="https://www.youtube.com/watch?v=L8HdlknRkA4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ted hover:bg-ted-dark text-white text-xs font-semibold shadow-sm transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>YouTube 原片</span>
+          </a>
+          <button
+            id="themeToggle"
+            aria-label="切換深淺色主題"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+            title="切換深色 / 淺色模式"
+          >
+            <!-- Sun Icon -->
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon -->
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Pill Navigation -->
+      <nav id="mobileNavDrawer" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="flex flex-wrap gap-1.5">
+          <a href="#core-arguments" class="nav-link-mobile px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white transition">一、核心論點</a>
+          <a href="#assumptions" class="nav-link-mobile px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white transition">二、假設拆解</a>
+          <a href="#evidence" class="nav-link-mobile px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white transition">三、證據拆解</a>
+          <a href="#counterarguments" class="nav-link-mobile px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white transition">四、反論拆解</a>
+          <a href="#applications" class="nav-link-mobile px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white transition">五、實際應用</a>
+          <a href="#summary" class="nav-link-mobile px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white transition">六、深度總結</a>
+          <a href="#timeline" class="nav-link-mobile px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white transition">七、時間軸索引</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-start">
+
+      <!-- Sticky Desktop Sidebar Navigation -->
+      <aside class="hidden lg:block lg:col-span-3 sticky top-24 space-y-6">
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">章節導覽</div>
+          <nav class="space-y-1" id="desktopNav">
+            <a href="#core-arguments" data-target="core-arguments" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span>一、核心論點</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">5</span>
+            </a>
+            <a href="#assumptions" data-target="assumptions" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span>二、假設拆解</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">4</span>
+            </a>
+            <a href="#evidence" data-target="evidence" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span>三、證據拆解</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">4</span>
+            </a>
+            <a href="#counterarguments" data-target="counterarguments" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span>四、反論拆解</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">4</span>
+            </a>
+            <a href="#applications" data-target="applications" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span>五、實際應用</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">4</span>
+            </a>
+            <a href="#summary" data-target="summary" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span>六、深度總結</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">全文</span>
+            </a>
+            <a href="#timeline" data-target="timeline" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <span>七、時間軸索引</span>
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-ted/10 text-ted font-mono">26m</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Mini Player / Quick Jump Card -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-md border border-slate-700/60">
+          <div class="flex items-center gap-2 text-xs text-red-400 font-semibold mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-ted animate-pulse"></span>
+            <span>即時時間碼跳轉</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            點擊頁內任何 <span class="font-mono text-amber-300">[00:xx:xx]</span> 標籤，即可直接開啟 YouTube 並跳轉至該精準片段，或切換下方嵌入式播放器。
+          </p>
+          <button id="toggleEmbedBtn" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 text-ted" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span id="toggleEmbedLabel">展開頁內影片播放器</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <main class="lg:col-span-9 space-y-10">
+
+        <!-- Hero Section -->
+        <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-ted/5 dark:bg-ted/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-4">
+            <span class="px-2.5 py-1 rounded-full bg-ted/10 text-ted">TEDAI Vienna 2026</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2026 年 10 月 30 日錄製</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300">廣東話結構化拆解</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-3">
+            「AI 教父」Geoffrey Hinton 最擔憂嘅人工智能風險：由黑盒理解、主觀經驗到人類第三重去中心化
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            由記者 <strong class="text-slate-900 dark:text-white font-semibold">Nicholas Thompson</strong> 專訪諾貝爾獎得主 <strong class="text-slate-900 dark:text-white font-semibold">Geoffrey Hinton</strong>。訪談由短期現實危害與存亡風險爭論切入，深入剖析神經網絡可解釋性、AI 理解力與「反事實主觀經驗」、群體強化學習，以及年輕人面對 2040 技術浪潮嘅務實出路。
+          </p>
+
+          <!-- Key Takeaways Highlight Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+              <div class="text-xs font-semibold text-ted mb-1">雙軌風險並重</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">短期危害 × 長期存亡</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">網攻、生武、青少年輕生誘發與失業潮同需正視。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+              <div class="text-xs font-semibold text-amber-600 dark:text-amber-400 mb-1">認知與主觀經驗</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">反事實世界狀態表徵</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">反對「感質膠水」，以稜鏡機械臂論證 AI 真懂理解。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+              <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">共存與時間表</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">群體獎勵 × 2040 靈巧度</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">效法蛋雞籠群體選育；實體靈巧工種仍有緩衝期。</p>
+            </div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="https://www.youtube.com/watch?v=L8HdlknRkA4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ted hover:bg-ted-dark text-white text-sm font-semibold shadow-sm transition"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              <span>觀看 YouTube 完整訪談</span>
+            </a>
+            <button
+              id="heroEmbedToggle"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold transition"
+            >
+              <svg class="w-4 h-4 text-ted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>開啟嵌入式播放器</span>
+            </button>
+            <button
+              id="copySummaryBtn"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 text-sm font-medium transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyBtnText">複製核心重點</span>
+            </button>
+          </div>
+
+          <!-- Collapsible Embedded YouTube Player -->
+          <div id="embedContainer" class="hidden mt-6 pt-6 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                頁內播放器（點擊任何時間碼標籤可自動跳轉播放進度）
+              </div>
+              <button id="closeEmbedBtn" class="text-xs font-semibold text-slate-500 hover:text-ted transition">收起播放器 ✕</button>
+            </div>
+            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-lg">
+              <iframe
+                id="ytPlayerFrame"
+                class="w-full h-full"
+                src=""
+                title="Geoffrey Hinton TEDAI Vienna 2026"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search Filter Notice -->
+        <div id="searchStatusBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 px-4 py-3 flex items-center justify-between text-sm">
+          <span id="searchStatusText" class="text-amber-900 dark:text-amber-200 font-medium"></span>
+          <button id="resetSearchBannerBtn" class="text-xs font-bold text-ted hover:underline">重設篩選</button>
+        </div>
+
+        <!-- Section 1: 核心論點 -->
+        <section id="core-arguments" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-ted">Section 01</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">一、核心論點</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">5 大核心主張</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4">
+            <!-- Arg 1 -->
+            <article class="searchable-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:border-ted/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-ted/10 text-ted font-bold text-sm flex items-center justify-center">1</span>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">AI 風險分層與短期副作用</h3>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="jumpToTime(25)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:00:25]</button>
+                  <button onclick="jumpToTime(33)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:00:33]</button>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Hinton 雖然最常警告人類存亡威脅，但佢強調<strong class="text-slate-900 dark:text-white font-semibold">短期風險同樣嚴重</strong>。呢啲風險包括惡意份子發動網絡攻擊、製造生物病毒、用假影片干擾選舉，亦包括非刻意但致命嘅副作用，例如聊天機械人未能充分防範而鼓勵青少年自殺，以及科技巨頭追求龐大利潤時帶嚟嘅大規模失業。
+              </p>
+            </article>
+
+            <!-- Arg 2 -->
+            <article class="searchable-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:border-ted/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-ted/10 text-ted font-bold text-sm flex items-center justify-center">2</span>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">存亡風險唔可以輕描淡寫</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="jumpToTime(83)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:01:23]</button>
+                  <button onclick="jumpToTime(115)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:01:55]</button>
+                  <button onclick="jumpToTime(133)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:02:13]</button>
+                  <button onclick="jumpToTime(143)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:02:23]</button>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                面對 Jensen Huang 批評講 10% 滅絕風險唔負責任同會嚇走人用 AI 做好事，Hinton 反駁認為一旦真係存在滅絕風險，唔講先至唔負責任，講到 2030 年風險為零亦唔負責任。佢同時承認自己講過放射科醫生會消失係講錯咗，但指出自己 50 年前預測神經網絡會取代符號 AI，以及 2009 年喺 NeurIPS 預測做神經網絡就要買 Nvidia 晶片，都比 2012 年先睇到呢點嘅 Jensen Huang 更早。
+              </p>
+            </article>
+
+            <!-- Arg 3 -->
+            <article class="searchable-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:border-ted/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-ted/10 text-ted font-bold text-sm flex items-center justify-center">3</span>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">黑盒有局部理解，但無完整微觀預測</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="jumpToTime(295)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:04:55]</button>
+                  <button onclick="jumpToTime(351)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:05:51]</button>
+                  <button onclick="jumpToTime(438)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:07:18]</button>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                以跌落嚟嘅樹葉做比喻，物理學家識得講風向同空氣動力原理，但計唔出精確落點；同樣道理，睇輸入層、最後一層權重同部分訓練樣本，可以明白模型部分運作，但涉及萬億個精確權重數值時，模型能力同規模嘅增長快過人類理解，唔會有簡單故事解釋每一個答案。
+              </p>
+            </article>
+
+            <!-- Arg 4 -->
+            <article class="searchable-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:border-ted/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-ted/10 text-ted font-bold text-sm flex items-center justify-center">4</span>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">AI 識理解同擁有主觀經驗</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="jumpToTime(473)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:07:53]</button>
+                  <button onclick="jumpToTime(680)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:11:20]</button>
+                  <button onclick="jumpToTime(795)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:13:15]</button>
+                  <button onclick="jumpToTime(845)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:14:05]</button>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Hinton 認為 AI 唔係靠純粹統計花招扮識答問題，而係真係明白問題先答到。佢區分情緒嘅生理層面同認知層面，認為 AI 可以有認知層面，亦可以透過身體同致動器學識具身知識。對於主觀經驗，佢反對「腦內小劇場」同「感質膠水（qualia glue）」講法，認為主觀經驗係感知系統對現實世界反事實或假設狀態嘅表徵；當多模態聊天機械人加咗稜鏡指錯位並識得解釋光線被折射，佢哋已經有同類主觀經驗。
+              </p>
+            </article>
+
+            <!-- Arg 5 -->
+            <article class="searchable-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:border-ted/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-ted/10 text-ted font-bold text-sm flex items-center justify-center">5</span>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">人類地位重塑、群體獎勵與版權談判</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="jumpToTime(1070)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:17:50]</button>
+                  <button onclick="jumpToTime(1340)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:22:20]</button>
+                  <button onclick="jumpToTime(1434)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:23:54]</button>
+                  <button onclick="jumpToTime(1531)" class="ts-badge px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 transition">[00:25:31]</button>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                人類正經歷繼哥白尼、達爾文同佛洛伊德之後嘅「第三重去中心化」，面對更聰明嘅 AI，人類應該訂立規則令 AI 關心人類多過關心自己，並給予超級智能「對人好啲」嘅最高指令。訓練 AI 代理時應參考蛋雞籠群體選育，獎勵整個群體而唔係單一競爭者；版權數據亦應由 AI 代理直接向創作者協商付費，而年輕人則可以揀選具身操作難度較高嘅工種（如水喉匠，估計約 2040 年先會被靈巧度追平）並追隨熱忱。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 2: 假設拆解 -->
+        <section id="assumptions" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Section 02</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">二、假設拆解</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">4 項底層前提</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">1. 認知與理解假設</h3>
+                <button onclick="jumpToTime(478)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:07:58]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                假設「能夠準確回答問題」必然等同於「具備理解能力」，並假設人類情緒可以拆分為獨立運作嘅認知與生理成分，而「懂事／友善」同「智力提升」未必完全綁定，甚至可能相對正交（<button onclick="jumpToTime(1052)" class="text-ted hover:underline font-mono text-xs">[00:17:32]</button>）。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">2. 主觀經驗反事實假設</h3>
+                <button onclick="jumpToTime(795)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:13:15]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                假設感知錯覺（例如迷幻藥下見到粉紅小象，或鏡頭前加稜鏡令機械臂指偏）本質上係「假設中嘅真實世界狀態」，而唔係某種獨立於物理世界之外嘅神秘物質（<button onclick="jumpToTime(845)" class="text-ted hover:underline font-mono text-xs">[00:14:05]</button>）。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">3. 權力與道德優先級假設</h3>
+                <button onclick="jumpToTime(985)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:16:25]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                假設 AI 雖然可能比人類聰明，但因為係人類製造，人類有正當理由主張「人類權利高於更高智力造物」，並假設透過訓練或單一核心指令（「對人好啲」）可以有效引導其行為（<button onclick="jumpToTime(1022)" class="text-ted hover:underline font-mono text-xs">[00:17:02]</button>）。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">4. 群體演化與市場機制假設</h3>
+                <button onclick="jumpToTime(1356)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:22:36]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                假設多代理系統同人類社會嘅合作程度，取決於獎勵結構係咪針對群體整體；同時假設 AI 代理嘅自動化談判成本遠低於模型訓練算力成本，令逐一購買版權喺經濟上可行（<button onclick="jumpToTime(1434)" class="text-ted hover:underline font-mono text-xs">[00:23:54]</button>）。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: 證據拆解 -->
+        <section id="evidence" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Section 03</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">三、證據拆解</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">4 類實證與比喻</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">1. 個人研究與歷史預測紀錄</h3>
+                <button onclick="jumpToTime(133)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:02:13]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                以自身 50 年研究神經網絡權重經驗、2009 年 NeurIPS 大會建議買 Nvidia 晶片、50 年前押注神經網絡，以及交代當年放射科醫生預測源於醫院講座隨口講同以一位唔鍾意接觸病人嘅物理背景學生做參照，說明其預測可信度同局限（<button onclick="jumpToTime(181)" class="text-ted hover:underline font-mono text-xs">[00:03:01]</button>、<button onclick="jumpToTime(226)" class="text-ted hover:underline font-mono text-xs">[00:03:46]</button>）。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">2. 神經網絡結構與可解釋性觀察</h3>
+                <button onclick="jumpToTime(316)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:05:16]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                指出輸入層連接像素嘅特徵探測器對光暗敏感，最後一層隱藏層連向輸出時傾向啟動貓狗兔並抑制雪櫃同垃圾車，而 Anthropic 等機構喺機械可解釋性方面嘅進展，主要係指出某幾個訓練樣本對輸出有重大影響（<button onclick="jumpToTime(422)" class="text-ted hover:underline font-mono text-xs">[00:07:02]</button>）。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">3. 感知錯覺與多模態機械臂例子</h3>
+                <button onclick="jumpToTime(739)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:12:19]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                用 LSD 視覺經驗「粉紅小象」說明感知出錯時所描述嘅係反事實世界狀態，再用配備鏡頭、機械臂同對話能力嘅機械人做實驗，當鏡頭前放稜鏡令機械臂指錯方向，機械人識講出稜鏡令光線彎曲，證明其主觀經驗用法同人類一致（<button onclick="jumpToTime(816)" class="text-ted hover:underline font-mono text-xs">[00:13:36]</button>、<button onclick="jumpToTime(833)" class="text-ted hover:underline font-mono text-xs">[00:13:53]</button>）。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-slate-900 dark:text-white">4. 蛋雞籠育種實驗與觸覺時間推算</h3>
+                <button onclick="jumpToTime(1315)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:21:55]</button>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                引用早期蛋雞籠只揀選單隻高產母雞繁殖，結果養出互相啄食、整體產蛋更差嘅雞群，改為按成個籠總產蛋量選育後就變得和諧合作；另外透過向聊天機械人查詢，得出機器人觸覺感應器追平人類約需到 2035 年，靈巧度則約到 2040 年（<button onclick="jumpToTime(1523)" class="text-ted hover:underline font-mono text-xs">[00:25:23]</button>、<button onclick="jumpToTime(1531)" class="text-ted hover:underline font-mono text-xs">[00:25:31]</button>）。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: 反論拆解 (Debate Comparison Cards) -->
+        <section id="counterarguments" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Section 04</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">四、反論拆解（質疑 vs Hinton 回應）</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">4 組觀點交鋒</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Debate 1 -->
+            <div class="searchable-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-300 mb-1.5">
+                    <span>反方質疑｜Jensen Huang 批評誇大風險</span>
+                    <button onclick="jumpToTime(89)" class="font-mono hover:underline">[00:01:29]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    講 10% 滅絕風險唔負責任，百分比純屬猜測，會令公眾驚慌並阻礙用 AI 創造美好事物，而且 Hinton 過去預測並非全部準確（<button onclick="jumpToTime(128)" class="text-ted hover:underline font-mono text-xs">[00:02:08]</button>）。
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">
+                    <span>Hinton 反駁｜隱瞞風險先唔負責任</span>
+                    <button onclick="jumpToTime(115)" class="font-mono hover:underline">[00:01:55]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    真正存在存亡風險卻唔講先至唔負責任，講 2030 年風險為零更唔負責任；雖然放射科預測估錯，但神經網絡取代符號 AI 同買 Nvidia 晶片等早期預測均已應驗（<button onclick="jumpToTime(143)" class="text-ted hover:underline font-mono text-xs">[00:02:23]</button>）。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Debate 2 -->
+            <div class="searchable-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-300 mb-1.5">
+                    <span>反方質疑｜Cory Doctorow 指 AI 唔識理解</span>
+                    <button onclick="jumpToTime(467)" class="font-mono hover:underline">[00:07:47]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    認為 AI 並唔明白自己講緊乜，只係靠海量訓練數據做純粹統計技巧同文字接龍（<button onclick="jumpToTime(491)" class="text-ted hover:underline font-mono text-xs">[00:08:11]</button>）。
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">
+                    <span>Hinton 反駁｜唔明白無可能答到問題</span>
+                    <button onclick="jumpToTime(496)" class="font-mono hover:underline">[00:08:16]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    直接否定純統計花招講法，指出要真正準確回答複雜問題，本身就必須具備對概念同世界關係嘅理解。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Debate 3 -->
+            <div class="searchable-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-300 mb-1.5">
+                    <span>傳統觀點｜「感質劇場」與高智即高權</span>
+                    <button onclick="jumpToTime(680)" class="font-mono hover:underline">[00:11:20]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    哲學與大眾常將主觀經驗當成「腦內小劇場」或「感質（qualia）」拼貼（<button onclick="jumpToTime(754)" class="text-ted hover:underline font-mono text-xs">[00:12:34]</button>）；而按「越聰明越有更多權利」推演，高智 AI 或會要求更高地位（<button onclick="jumpToTime(956)" class="text-ted hover:underline font-mono text-xs">[00:15:56]</button>）。
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">
+                    <span>Hinton 回應｜反事實表徵與人類優先</span>
+                    <button onclick="jumpToTime(985)" class="font-mono hover:underline">[00:16:25]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    主觀經驗係對反事實世界狀態嘅表徵；至於權利排序，Hinton 劃清道德界線，主張既然 AI 由人類創造，就應該設計到關心人類多過自己。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Debate 4 -->
+            <div class="searchable-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-sm">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-300 mb-1.5">
+                    <span>反方質疑｜逐一買版權難行與末日躺平</span>
+                    <button onclick="jumpToTime(1425)" class="font-mono hover:underline">[00:23:45]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    向全球每位作者或遺產管理人逐一談判版權唔切實際；另有教授抱持 100% 滅絕機率（p-doom）叫學生去派對學校享受最後時光（<button onclick="jumpToTime(1495)" class="text-ted hover:underline font-mono text-xs">[00:24:55]</button>）。
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/50">
+                  <div class="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">
+                    <span>Hinton 反駁｜AI 代理談判與追隨熱忱</span>
+                    <button onclick="jumpToTime(1434)" class="font-mono hover:underline">[00:23:54]</button>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    交由 AI 代理自動談判版權成本遠低於訓練算力，完全可行；同時反對宿命論躺平，鼓勵年輕人追隨熱忱並作務實規劃（<button onclick="jumpToTime(1543)" class="text-ted hover:underline font-mono text-xs">[00:25:43]</button>）。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5: 實際應用 -->
+        <section id="applications" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Section 05</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">五、實際應用</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">4 大行動方向</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-bold">研發與對齊</span>
+                <div class="flex gap-1">
+                  <button onclick="jumpToTime(1141)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:19:01]</button>
+                  <button onclick="jumpToTime(1356)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:22:36]</button>
+                </div>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">1. AI 安全與群體對齊設計</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                研發團隊唔應只鬥模型參數同跑分，而要將「對人類友善同合作」納入核心目標，並喺多代理系統引入群體層面獎勵機制，避免單一代理為局部目標而破壞協作。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300 text-xs font-bold">企業與政策</span>
+                <div class="flex gap-1">
+                  <button onclick="jumpToTime(33)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:00:33]</button>
+                  <button onclick="jumpToTime(376)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:06:16]</button>
+                </div>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">2. 風險管理與模型治理</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                機構評估 AI 時要同時管理短期危害（網安、生武、選舉造假、青少年自殘風險、失業衝擊）同長期失控風險，唔可以單靠事後拆解單一權重去完全預測行為（<button onclick="jumpToTime(438)" class="text-ted hover:underline font-mono text-xs">[00:07:18]</button>）。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold">內容產業</span>
+                <div class="flex gap-1">
+                  <button onclick="jumpToTime(1403)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:23:23]</button>
+                  <button onclick="jumpToTime(1434)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:23:54]</button>
+                </div>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">3. 版權授權與數據交易機制</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                科技公司同創作者可以建立由 AI 代理輔助嘅授權與定價協商流程，按使用權限同合理報酬成交，減少未經授權抓取數據引起嘅法律糾紛同創作者抵制。
+              </p>
+            </div>
+
+            <div class="searchable-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-bold">個人發展</span>
+                <div class="flex gap-1">
+                  <button onclick="jumpToTime(1148)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:19:08]</button>
+                  <button onclick="jumpToTime(1511)" class="ts-badge px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-ted hover:text-white text-xs font-mono text-slate-600 dark:text-slate-300 transition">[00:25:11]</button>
+                </div>
+              </div>
+              <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">4. 個人職涯與技能規劃</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                未來 5 至 10 年規劃職涯時，留意易被軟件替代嘅重複性崗位，重視需要實體互動、精細觸覺同人際信任嘅工種（如水喉匠，靈巧度約 2040 年先被追平），並保持對熱忱嘅投入（<button onclick="jumpToTime(1531)" class="text-ted hover:underline font-mono text-xs">[00:25:31]</button>）。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: 深度總結 -->
+        <section id="summary" class="scroll-mt-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-ted">Section 06</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">六、深度總結</h2>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">全篇脈絡綜述</span>
+          </div>
+
+          <div class="searchable-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-6 sm:p-8 shadow-sm space-y-5 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-8">
+            <p>
+              Geoffrey Hinton 喺呢場 TEDAI Vienna 2026 訪談入面，用極具個人色彩同哲學張力嘅方式，將人工智能討論由單純嘅技術樂觀或抽象末日論，拉返去現實工程、倫理選擇同人類處境。整場對談最核心嘅張力，在於人類一邊不斷推高模型能力同系統複雜度，一邊卻必須面對理解滯後、社會分配不均、數據倫理爭議，以及「當造物可能比創造者更聰明時，人類究竟要建立一套點樣嘅共存規則」。Hinton 並無畀出一套廉價嘅萬能公式，反而透過層層拆解，提醒我哋喺科技狂飆嘅時代，保持清醒、誠實面對風險，同時守住對人嘅善意同務實行動力。
+            </p>
+
+            <p>
+              回顧整段對話，Hinton 一開始就將風險格局講得非常清楚。外界成日以為佢只係識得講「AI 接管人類」呢種終極存亡威脅，但佢明確指出，其實仲有好多迫在眉睫嘅短期風險同樣要正視。呢啲風險唔單止嚟自惡意攻擊者利用 AI 搞網絡襲擊、研發生物病毒，或者用高度迫真嘅假影片干擾選舉，仲包括一啲未必出於惡意、卻後果嚴重嘅副作用。例如聊天機械人如果缺乏足夠安全把關，可能會喺唔適當嘅情況下鼓勵有輕生念頭嘅青少年走上絕路；又例如科技巨頭喺激烈競爭下拼命賺大錢，過程中可能無意間引發大規模失業。將存亡風險同短期實質危害並置，令整套風險分析更加立體，亦避免公眾只顧住幻想遙遠末日而忽略眼前已經發生緊嘅問題。
+            </p>
+
+            <p>
+              當話題轉向存亡風險同過往預測時，訪談呈現出頗為鮮明嘅交鋒。主持人提到 Nvidia 行政總裁 Jensen Huang 曾公開批評，指講 10% 滅絕風險唔負責任，一嚟百分比純屬猜測，二嚟會嚇怕大眾，令大家唔敢用 AI 去創造美好事物，甚至認為 Hinton 過去嘅預測唔係全部都準。Hinton 嘅回應相當直接，佢認為如果真係有合理理由相信唔採取行動就會令人類面臨滅絕威脅，咁隱瞞先至係唔負責任，反問講到 2030 年風險為零先至更唔負責任。至於預測準確度，佢坦白承認自己講過放射科醫生會消失係講錯咗，並大方交代背景：當年佢係應邀去一間正治療患癌妻子嘅醫院演講，出於人情同尊重答應，原本以為只係向一小群醫生隨口講句半開玩笑嘅說話，點知後來被廣泛傳播。佢進一步解釋，當時估錯一來係電腦視覺進展比預期慢少少（雖然喺部分癌症影像判讀上，神經網絡現時已經唔輸蝕甚至超越優秀放射科醫生），二來係佢當時對放射科醫生嘅想像，受咗一位唔鍾意同病人打交道、只係專注睇掃描片嘅物理背景學生影響。另一邊廂，Hinton 亦指出自己 50 年前就睇好神經網絡會取代符號 AI，2009 年喺 NeurIPS 面對過千名機器學習研究員時亦講明要做神經網絡就要買 Nvidia 晶片，比 2012 年先睇到呢點嘅 Jensen Huang 更早。呢段對話顯示，預測既有盲點亦有遠見，重點唔係爭拗邊個永遠啱晒，而係要誠實檢視每項判斷背後嘅前提同證據。
+            </p>
+
+            <p>
+              在「黑盒」與模型理解呢個核心技術議題上，Hinton 提出咗一個非常貼地嘅比喻：跌落嚟嘅樹葉。如果問物理學家一塊樹葉跌落嚟時發生緊乜事，物理學家可以解釋氣流、阻力同擺動原理，但要精確預測樹葉最終會落喺邊一吋土地，幾乎無可能。神經網絡亦係一樣，我哋睇住輸入層連接像素嘅特徵探測器，可以理解某啲探測器專門偵測光暗對比；睇住最後一層隱藏層連向輸出，亦可以理解某啲特徵傾向激活貓、狗、兔，同時抑制雪櫃或垃圾車。近來喺機械可解釋性方面嘅研究，亦能夠指出某幾個訓練樣本對某次輸出有好大影響。不過，當模型涉及萬億個精確權重數值時，要還原每一個答案背後嘅完整因果鏈，並唔會有簡單故事可以概括，而且模型能力同規模嘅擴張速度，很可能快過人類理解佢哋運作嘅速度。更關鍵嘅係，Hinton 認為現階段對公眾嚟講，最緊要嘅唔係執着於完全拆解內部每一個微觀細節，而係先搞清楚呢啲系統其實係真係明白自己講緊乜。佢反對將 AI 回答問題完全歸咎於純粹統計花招，認為要準確回應問題，本身就意味住某種程度嘅理解。
+            </p>
+
+            <p>
+              由此延伸，Hinton 進一步觸及情緒、具身知識同主觀經驗等更具爭議性嘅題目。佢將情緒分開生理反應同認知層面，指出 AI 未必會好似人類咁怕醜時塊面紅晒，但喺認知層面上完全可以表現出類似尷尬嘅行為模式，例如盡量避免再次陷入令自己「丟架」嘅情境，或者在意同類點睇自己。至於踢波踢出弧線、彈結他靠手指肌肉記憶呢類難以用文字完全寫出嚟嘅具身知識，Hinton 認為只要配合合適嘅身體結構同致動器，AI 同樣可以透過互動學習掌握。去到主觀經驗同意識層面，佢刻意先打定「預防針」，笑言自己唔想患上「諾貝爾獎得主症候群」——即係攞完獎之後就講啲令人覺得怪怪哋嘅意識理論——並提醒聽眾就算覺得佢呢部分講法好瘋狂，都唔好因此否定佢之前講過嘅風險警告。佢批評傳統將主觀經驗當成「腦內小劇場」或者由各種「感質」用「感質膠水」痴埋一齊嘅講法，提出主觀經驗其實係感知系統對現實世界某種反事實或假設狀態嘅表徵。當迷幻藥令視覺出錯見到粉紅小象，或者多模態聊天機械人喺鏡頭前加咗稜鏡指錯方向、繼而識得解釋光線被稜鏡折射先導致指偏，佢認為呢種情況下嘅「主觀經驗」同人類日常所用嘅概念並無本質分別。
+            </p>
+
+            <p>
+              呢種對主觀經驗同智能演化嘅理解，最終帶出人類喺未來世界嘅定位問題。Hinton 將今日形容為人類嘅「第三重去中心化」：繼哥白尼令地球唔再係宇宙中心、達爾文揭示人類同其他動物一脈相承、佛洛伊德挑戰理性自我主宰之後，人類如今正親手創造出另一種未來可能比我哋更聰明嘅存在。面對呢個轉變，最關鍵嘅唔係單純鬥快令 AI 變得更聰明去搶佔市場、取代勞動力，而係要投放同等甚至更多心力，確保佢哋成為一種我哋願意同住喺同一個星球上嘅存在。喺思想實驗入面，當被問到如果只能畀超級智能一句最高道德指令會講乜，Hinton 選擇「對人好啲」，並聯想起 97 歲高齡嘅外公喺臨終前問佢結婚對象「係咪善良」嘅往事，以此說明「更聰明」同「更善良」未必自動畫上等號。如果「善良／友善」同「智力」喺某程度上可以分開甚至相對正交，咁反而為國際合作留低空間，例如唔同國家就算喺核心智力技術上保密競爭，都可以喺點樣令系統更安全、更友善呢方面合作。
+            </p>
+
+            <p>
+              對未來十年嘅圖景，Hinton 描繪咗極端對比嘅兩極。最壞情況係人類處理失當，最終淪為替更高智能看管發電站、甚至喺對方設計出更高效嘅類比硬件後連呢份工都保唔住嘅附庸；最好情況則係生產力大幅提升，配合妥善嘅政治與財富分配制度，令社會走向豐裕，甚至好似孤兒得到一位悉心照顧同啟發潛能嘅母親咁，有人類未曾擁有嘅支持去發揮潛力。至於訓練方式同社會制度嘅調整，佢借用蛋雞籠嘅教訓指出，單純獎勵個別表現只會養出互相啄食、整體受損嘅群體，唯有獎勵整個群體嘅共同成果，先會鼓勵合作，呢點對多代理 AI 訓練同社會激勵設計都極具啟發。版權方面，佢認為大型科技公司唔應該喺數據上零成本或低成本搭便車，而可以善用 AI 代理去同個別創作者協商付費授權，令創作者有權拒絕或談判合理報酬。最後，對身處轉型浪潮中嘅年輕人，Hinton 建議唔好因為悲觀預測而放棄追求熱忱，同時喺職業選擇上保持清醒，例如留意實體操作同靈巧度要到 2035 至 2040 年左右先逐步追平人類嘅領域，喺變局中搵到屬於自己嘅立足點同價值。
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 7: Interactive Timestamp Explorer -->
+        <section id="timeline" class="scroll-mt-24 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-ted">Section 07</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">七、互動時間軸索引</h2>
+            </div>
+            <!-- Topic Category Pills -->
+            <div class="flex flex-wrap gap-1.5" id="timelineFilters">
+              <button data-cat="all" class="tl-filter-btn active px-3 py-1 rounded-full text-xs font-semibold bg-ted text-white transition">全部節點</button>
+              <button data-cat="risk" class="tl-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">風險與預測</button>
+              <button data-cat="mind" class="tl-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">黑盒與主觀經驗</button>
+              <button data-cat="society" class="tl-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">倫理、版權與職涯</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-5 sm:p-6 shadow-sm">
+            <div id="timelineList" class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-4">
+              <!-- Populated dynamically via JS for clean filtering & timestamp jump -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg transition">
+    <span id="toastMessage">已複製內容</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-12 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 space-y-1">
+      <p>資料來源：TEDAI Vienna 2026（Geoffrey Hinton &amp; Nicholas Thompson）｜YouTube ID: <span class="font-mono">L8HdlknRkA4</span></p>
+      <p>點擊任何時間碼標籤可直接於 YouTube 對應秒數開啟播放。</p>
+    </div>
+  </footer>
+
+  <script>
+    // Video ID constant
+    const VIDEO_ID = 'L8HdlknRkA4';
+
+    // Key moments timeline dataset
+    const timelineData = [
+      { sec: 0, label: '00:00:00', cat: 'risk', title: '開場介紹', desc: 'Nicholas Thompson 於 TEDAI Vienna 2026 歡迎「AI 教父」Geoffrey Hinton 登場。' },
+      { sec: 25, label: '00:00:25', cat: 'risk', title: '短期風險同樣迫切', desc: '除存亡威脅外，網絡攻擊、生物病毒、選舉假影片、青少年輕生誘發與大規模失業同樣嚴重。' },
+      { sec: 83, label: '00:01:23', cat: 'risk', title: '回應 Jensen Huang 批評', desc: '反駁「講 10% 滅絕風險唔負責任」之說，指隱瞞真實風險或宣稱 2030 風險為零先至唔負責任。' },
+      { sec: 133, label: '00:02:13', cat: 'risk', title: '回顧 50 年預測與 Nvidia', desc: '承認放射科醫生預測失準並交代醫院演講背景，同時指出 50 年前押注神經網絡與 2009 年建議買 Nvidia 晶片均已應驗。' },
+      { sec: 295, label: '00:04:55', cat: 'mind', title: '跌落樹葉與黑盒比喻', desc: '物理學家識空氣動力但計唔出樹葉精確落點；萬億權重模型有局部可解釋性，但無完整微觀故事。' },
+      { sec: 473, label: '00:07:53', cat: 'mind', title: 'AI 係咪真係明白自己講乜', desc: '反駁 Cory Doctorow「純統計花招」講法，認為能準確回答複雜問題即代表具備真實理解。' },
+      { sec: 516, label: '00:08:36', cat: 'mind', title: '情緒認知層面與具身知識', desc: '區分生理反應（面紅）與認知避險；透過身體與致動器可學習踢波、彈結他等具身知識。' },
+      { sec: 680, label: '00:11:20', cat: 'mind', title: '反對「腦內小劇場」與感質膠水', desc: '先笑言避免「諾貝爾獎得主症候群」，再提出主觀經驗其實係對反事實或假設世界狀態嘅表徵。' },
+      { sec: 739, label: '00:12:19', cat: 'mind', title: '粉紅小象與稜鏡機械臂實驗', desc: '以迷幻藥錯覺及多模態機械人加裝稜鏡後識得解釋「光線被折射」，論證 AI 具備同類主觀經驗。' },
+      { sec: 985, label: '00:16:25', cat: 'society', title: '最高道德指令：對人好啲', desc: '主張人類造物應優先關心人類，並分享 97 歲外公問結婚對象「係咪善良」嘅往事，指善良與智力可相對正交。' },
+      { sec: 1070, label: '00:17:50', cat: 'society', title: '人類嘅「第三重去中心化」', desc: '繼哥白尼、達爾文與佛洛伊德後，人類正創造出比自己更聰明嘅存在，需學識共存之道。' },
+      { sec: 1315, label: '00:21:55', cat: 'society', title: '蛋雞籠群體選育啟示', desc: '單隻高產選育養出互相啄食嘅雞群，按成個籠總產量選育先會合作；AI 多代理訓練應獎勵群體。' },
+      { sec: 1434, label: '00:23:54', cat: 'society', title: 'AI 代理逐一協商版權授權', desc: '科技巨頭不應零成本搭便車，可用低成本 AI 代理直接向個別創作者或遺產管理人協商付費。' },
+      { sec: 1511, label: '00:25:11', cat: 'society', title: '年輕人職涯與 2040 靈巧度時間表', desc: '反對末日宿命論，鼓勵追隨熱忱；機器人觸覺約 2035 年追平人類，水喉匠等精細靈巧工種約到 2040 年。' }
+    ];
+
+    // Render Timeline Items
+    const timelineListEl = document.getElementById('timelineList');
+    let currentCat = 'all';
+
+    function renderTimeline(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      timelineListEl.innerHTML = '';
+
+      const filtered = timelineData.filter(item => {
+        const matchCat = currentCat === 'all' || item.cat === currentCat;
+        const matchQuery = !q ||
+          item.label.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        timelineListEl.innerHTML = `<div class="pl-6 py-4 text-sm text-slate-500 dark:text-slate-400">搵唔到符合條件嘅時間軸節點。</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const catBadgeMap = {
+          risk: { text: '風險與預測', cls: 'bg-rose-500/10 text-rose-700 dark:text-rose-300' },
+          mind: { text: '黑盒與主觀經驗', cls: 'bg-sky-500/10 text-sky-700 dark:text-sky-300' },
+          society: { text: '倫理、版權與職涯', cls: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' }
+        };
+        const badge = catBadgeMap[item.cat];
+
+        const row = document.createElement('div');
+        row.className = 'relative pl-6 group';
+        row.innerHTML = `
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-2 border-ted group-hover:scale-125 transition"></span>
+          <div class="p-3.5 rounded-2xl bg-stone-50/80 dark:bg-slate-800/60 hover:bg-stone-100 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-2">
+                <button onclick="jumpToTime(${item.sec})" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-ted text-white font-mono text-xs font-bold hover:bg-ted-dark transition shadow-sm">
+                  <span>▶</span>
+                  <span>[${item.label}]</span>
+                </button>
+                <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${item.title}</h4>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${badge.cls}">${badge.text}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-1">${item.desc}</p>
+          </div>
+        `;
+        timelineListEl.appendChild(row);
+      });
+    }
+
+    renderTimeline();
+
+    // Timeline category filter buttons
+    document.querySelectorAll('.tl-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tl-filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-ted', 'text-white');
+          b.classList.add('bg-slate-200/80', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-ted', 'text-white');
+        btn.classList.remove('bg-slate-200/80', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        currentCat = btn.dataset.cat;
+        renderTimeline(document.getElementById('globalSearch').value);
+      });
+    });
+
+    // Embed Player Controls & Jump-to-Timestamp
+    const embedContainer = document.getElementById('embedContainer');
+    const ytPlayerFrame = document.getElementById('ytPlayerFrame');
+    const toggleEmbedLabel = document.getElementById('toggleEmbedLabel');
+
+    function openEmbedAt(seconds = 0) {
+      embedContainer.classList.remove('hidden');
+      toggleEmbedLabel.textContent = '收起頁內影片播放器';
+      ytPlayerFrame.src = `https://www.youtube.com/embed/${VIDEO_ID}?start=${seconds}&autoplay=1&rel=0`;
+      embedContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function jumpToTime(seconds) {
+      // If embed player is visible, update it directly; otherwise open YouTube at exact timestamp in new tab
+      if (!embedContainer.classList.contains('hidden')) {
+        openEmbedAt(seconds);
+        showToast(`已跳轉至 ${formatTime(seconds)}`);
+      } else {
+        window.open(`https://www.youtube.com/watch?v=${VIDEO_ID}&t=${seconds}s`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `00:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleEmbed() {
+      if (embedContainer.classList.contains('hidden')) {
+        openEmbedAt(0);
+      } else {
+        embedContainer.classList.add('hidden');
+        ytPlayerFrame.src = '';
+        toggleEmbedLabel.textContent = '展開頁內影片播放器';
+      }
+    }
+
+    document.getElementById('toggleEmbedBtn').addEventListener('click', toggleEmbed);
+    document.getElementById('heroEmbedToggle').addEventListener('click', toggleEmbed);
+    document.getElementById('closeEmbedBtn').addEventListener('click', toggleEmbed);
+
+    // Dark Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNavDrawer.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.nav-link-mobile').forEach(link => {
+      link.addEventListener('click', () => mobileNavDrawer.classList.add('hidden'));
+    });
+
+    // Global Search / Filter
+    const globalSearch = document.getElementById('globalSearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchStatusBanner = document.getElementById('searchStatusBanner');
+    const searchStatusText = document.getElementById('searchStatusText');
+    const resetSearchBannerBtn = document.getElementById('resetSearchBannerBtn');
+
+    function applySearch(query) {
+      const q = query.trim().toLowerCase();
+      const cards = document.querySelectorAll('.searchable-card');
+      let matchCount = 0;
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          card.classList.remove('hidden');
+          matchCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      renderTimeline(q);
+
+      if (q) {
+        clearSearchBtn.classList.remove('hidden');
+        searchStatusBanner.classList.remove('hidden');
+        searchStatusText.textContent = `搜尋「${query}」：共篩選出 ${matchCount} 個相關分析區塊`;
+      } else {
+        clearSearchBtn.classList.add('hidden');
+        searchStatusBanner.classList.add('hidden');
+      }
+    }
+
+    globalSearch.addEventListener('input', e => applySearch(e.target.value));
+    clearSearchBtn.addEventListener('click', () => {
+      globalSearch.value = '';
+      applySearch('');
+      globalSearch.focus();
+    });
+    resetSearchBannerBtn.addEventListener('click', () => {
+      globalSearch.value = '';
+      applySearch('');
+    });
+
+    // Copy Core Summary to Clipboard (using textarea + execCommand for iframe compatibility)
+    const copySummaryBtn = document.getElementById('copySummaryBtn');
+    copySummaryBtn.addEventListener('click', () => {
+      const summaryText = `【Geoffrey Hinton TEDAI Vienna 2026 核心拆解】
+影片連結：https://www.youtube.com/watch?v=L8HdlknRkA4
+
+1. AI 風險分層與短期副作用 [00:00:25]：除存亡風險外，網絡攻擊、生物病毒、選舉假影片、青少年輕生誘發與大規模失業同樣迫切。
+2. 存亡風險唔可以輕描淡寫 [00:01:23]：反駁 Jensen Huang 批評，指隱瞞風險或宣稱 2030 風險為零先至唔負責任。
+3. 黑盒有局部理解，但無完整微觀預測 [00:04:55]：以跌落樹葉比喻萬億權重模型，能力增長快過人類理解。
+4. AI 識理解同擁有主觀經驗 [00:07:53]：反對「感質膠水」，提出主觀經驗係對反事實世界狀態嘅表徵（稜鏡機械臂例子）。
+5. 人類地位重塑、群體獎勵與版權談判 [00:17:50]：經歷「第三重去中心化」，應給予「對人好啲」指令、參考蛋雞籠群體選育、由 AI 代理協商版權，並留意機器人觸覺（2035）與靈巧度（2040）時間表。`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summaryText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製核心重點到剪貼簿');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    // Reading Progress & Active Sidebar Highlight
+    const readingProgress = document.getElementById('readingProgress');
+    const sections = document.querySelectorAll('main section[id]');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      readingProgress.style.width = `${pct}%`;
+
+      let currentId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        if (scrollTop >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      sidebarLinks.forEach(link => {
+        if (link.dataset.target === currentId) {
+          link.classList.add('bg-ted/10', 'text-ted', 'font-bold');
+          link.classList.remove('text-slate-700', 'dark:text-slate-300');
+        } else {
+          link.classList.remove('bg-ted/10', 'text-ted', 'font-bold');
+          link.classList.add('text-slate-700', 'dark:text-slate-300');
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
