@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God Coded Ep. 1: Elon Musk on God, AI & The Future of Humanity</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Noto Sans TC, Cinzel & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#06080F',
+                        cosmic: '#0B101E',
+                        sacred: '#F59E0B',
+                        sacredLight: '#FCD34D',
+                        cyber: '#06B6D4',
+                        cyberLight: '#67E8F9',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 60s linear infinite',
+                        'spin-reverse': 'spin 80s linear infinite reverse',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.35, transform: 'scale(1)' },
+                            '50%': { opacity: 0.65, transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom cosmic background & glassmorphism utilities */
+        body {
+            background-color: #06080F;
+            color: #F8FAFC;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 158, 11, 0.08);
+        }
+
+        .cyber-border:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(6, 182, 212, 0.12);
+        }
+
+        /* Language visibility modes */
+        body[data-lang="en"] .lang-zh { display: none !important; }
+        body[data-lang="zh"] .lang-en { display: none !important; }
+        
+        body[data-lang="both"] .bilingual-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        @media (min-width: 768px) {
+            body[data-lang="both"] .bilingual-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+            body[data-lang="both"] .bilingual-divider {
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+                padding-left: 1.5rem;
+            }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #06080F; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body data-lang="both" class="antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
+
+    <!-- Sticky Navigation & Language Switcher -->
+    <nav class="sticky top-0 z-50 border-b border-white/10 bg-[#06080F]/85 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/20 to-cyan-500/20 border border-amber-400/40 flex items-center justify-center shadow-inner">
+                    <!-- Sacred Geometry + Circuit Icon -->
+                    <svg class="w-5 h-5 text-amber-400 group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                        <polygon points="12 2 21 17 3 17 12 2"></polygon>
+                        <circle cx="12" cy="12" r="3" class="text-cyan-400" stroke="currentColor"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif font-bold tracking-wider text-sm sm:text-base bg-gradient-to-r from-amber-200 via-amber-400 to-cyan-300 bg-clip-text text-transparent">GOD CODED</span>
+                    <span class="hidden sm:inline-block text-xs text-slate-400 ml-2 border-l border-slate-700 pl-2">Episode 01</span>
+                </div>
+            </a>
+
+            <!-- Quick Jump Links (Desktop) -->
+            <div class="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-300">
+                <a href="#overview" class="hover:text-amber-300 transition-colors">Overview / 節目簡介</a>
+                <a href="#timeline" class="hover:text-amber-300 transition-colors">Timeline / 時間節</a>
+                <a href="#five-questions" class="hover:text-cyan-300 transition-colors">5 Questions / 五個問題</a>
+                <a href="#literature" class="hover:text-amber-300 transition-colors">Sci-Fi & Philosophy / 科幻啟發</a>
+                <a href="#mars-capsule" class="hover:text-cyan-300 transition-colors">Mars Capsule / 火星備份</a>
+            </div>
+
+            <!-- Interactive Language Mode Toggle -->
+            <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-white/10 shadow-inner" role="group" aria-label="Language Switcher">
+                <button onclick="setLanguage('both')" id="btn-both" class="lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-amber-500/25 to-cyan-500/25 text-white border border-amber-400/40 shadow-sm">
+                    雙語 Bilingual
+                </button>
+                <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+                    English
+                </button>
+                <button onclick="setLanguage('zh')" id="btn-zh" class="lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+                    粵語繁體
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden border-b border-white/5">
+        <!-- Decorative Sacred Geometry & Orbital SVG Background -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-25">
+            <svg class="w-[680px] h-[680px] sm:w-[900px] sm:h-[900px] animate-spin-slow text-amber-500/30" viewBox="0 0 400 400" fill="none">
+                <circle cx="200" cy="200" r="180" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 6"/>
+                <circle cx="200" cy="200" r="140" stroke="#06B6D4" stroke-width="0.6" stroke-dasharray="2 4"/>
+                <polygon points="200,30 347,285 53,285" stroke="currentColor" stroke-width="0.6"/>
+                <polygon points="200,370 347,115 53,115" stroke="#06B6D4" stroke-width="0.6"/>
+                <circle cx="200" cy="200" r="85" stroke="currentColor" stroke-width="0.5"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto text-center">
+            <!-- Metadata Pills -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-6">
+                <span class="px-3.5 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    Premiere • Episode 01
+                </span>
+                <span class="px-3.5 py-1 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 border border-white/10">
+                    Tablet Studios
+                </span>
+                <span class="px-3.5 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                    Dec 1, 2026 · 2026年12月1日首播
+                </span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4">
+                <span class="bg-gradient-to-r from-amber-200 via-white to-cyan-200 bg-clip-text text-transparent">
+                    GOD CODED
+                </span>
+            </h1>
+            <h2 class="text-xl sm:text-3xl font-bold text-slate-100 max-w-3xl mx-auto leading-snug mb-3 lang-en">
+                Elon Musk: Tesla and SpaceX Founder on God, AI, and the Future of Humanity
+            </h2>
+            <p class="text-lg sm:text-2xl font-medium text-amber-300/95 max-w-3xl mx-auto leading-snug mb-8 lang-zh">
+                馬斯克談上帝、人工智慧與人類未來：AI 會唔會變成神？點解要將知識備份到火星？
+            </p>
+
+            <!-- Host & Guest Badge Bar -->
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 mb-10 text-sm">
+                <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-card">
+                    <div class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center font-serif font-bold text-amber-300">
+                        LL
+                    </div>
+                    <div class="text-left">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Host / 主持人</div>
+                        <div class="font-semibold text-white">Liel Leibovitz</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-card">
+                    <div class="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-serif font-bold text-cyan-300">
+                        EM
+                    </div>
+                    <div class="text-left">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Guest / 嘉賓</div>
+                        <div class="font-semibold text-white">Elon Musk <span class="text-xs font-normal text-slate-400">(Tesla & SpaceX)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YouTube Watch CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://www.youtube.com/watch?v=-c2zvob2TN0" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Watch Full Episode (Part 1 / Main)</span>
+                </a>
+                <a href="https://www.youtube.com/watch?v=PHiuLHQmDtQ" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl font-semibold text-sm glass-card hover:bg-slate-800/90 text-cyan-300 border border-cyan-400/35 transition-all transform hover:-translate-y-0.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Watch Episode / Highlights (Stream 2)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-20">
+
+        <!-- 1. EPISODE OVERVIEW -->
+        <section id="overview" class="scroll-mt-24">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <h2 class="text-xs font-mono uppercase tracking-widest text-amber-300">Episode Premise & Series Context • 節目背景與核心命題</h2>
+                </div>
+
+                <div class="bilingual-grid text-slate-200 leading-relaxed">
+                    <!-- English Overview -->
+                    <div class="lang-en space-y-4">
+                        <p class="text-base sm:text-lg text-white font-medium">
+                            Elon Musk wants to take humanity to Mars, build machines smarter than we are, and extend the reach of human consciousness beyond Earth. <span class="text-amber-300">But what does he believe about God?</span>
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-300">
+                            In the premiere episode of <strong class="text-white">God Coded</strong>—an eight-part series from <strong class="text-amber-200">Tablet Studios</strong> asking what the world's oldest religious traditions can teach us about its newest technological revolution—host <strong class="text-white">Liel Leibovitz</strong> sits down with Musk to explore consciousness, faith, and the strange predicament of being human in an age of artificial intelligence. Are we made in God's image, and will the machines we create one day see us as gods?
+                        </p>
+                    </div>
+
+                    <!-- Cantonese Overview -->
+                    <div class="lang-zh bilingual-divider space-y-4">
+                        <p class="text-base sm:text-lg text-white font-medium">
+                            AI 會唔會變成神？我哋有冇可能活喺模擬世界？如果地球文明衰落，點解要將人類知識備份到火星？
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-300">
+                            《<strong class="text-amber-200">God Coded</strong>》係由 <strong class="text-white">Tablet Studios</strong> 製作嘅八集系列節目，探討世界最古老嘅宗教傳統可以點樣啟發我哋面對最新嘅科技革命。喺首集訪談入面，主持人 <strong class="text-white">Liel Leibovitz</strong> 同馬斯克由童年對生命意義嘅追問，深入傾到模擬假說、AI 安全、OpenAI 創立背景，以及人類點樣喺超級智能時代延續意識與文明。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INTERACTIVE CHAPTER TIMELINE -->
+        <section id="timeline" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Chapter Breakdown • 節目時間節</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Interactive Episode Timeline</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleAllChapters(true)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 transition">
+                        Expand All / 全部展開
+                    </button>
+                    <button onclick="toggleAllChapters(false)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-400 border border-white/10 transition">
+                        Collapse / 收起
+                    </button>
+                </div>
+            </div>
+
+            <div id="timeline-container" class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-5">
+                <!-- Populated dynamically via JS for clean bilingual state handling -->
+            </div>
+        </section>
+
+        <!-- 3. THE 5 CORE QUESTIONS CARDS -->
+        <section id="five-questions" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Philosophical & Tech Inquiry • 今集談到嘅五個問題</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">The 5 Core Questions</h2>
+                <p class="text-sm text-slate-400 mt-1">Click any question card to inspect Musk's core thesis and implications. / 點擊卡片深入閱讀馬斯克嘅核心觀點。</p>
+            </div>
+
+            <div id="questions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- 4. KEY LITERARY & CULTURAL TOUCHSTONES -->
+        <section id="literature" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Intellectual Foundations • 科幻文學與歷史啟發</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Literary & Historical Touchstones</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Book 1: The Culture -->
+                <div class="glass-card cyber-border rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                Iain M. Banks
+                            </span>
+                            <span class="text-xs text-slate-400 font-mono">Timestamp 13:02</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">The Culture Series</h3>
+                        <h4 class="text-base font-semibold text-cyan-300 mb-4">《文化》系列</h4>
+
+                        <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <p class="lang-en">
+                                Depicts a post-scarcity interstellar civilization governed by benevolent, hyper-intelligent AI "Minds." Musk references <em>The Culture</em> to illustrate the vast scale gap between biological human cognition and digital superintelligence—while arguing that humans still serve a vital role as a biological backup and grounding guardrail.
+                            </p>
+                            <p class="lang-zh">
+                                描繪一個由超級人工智能「心智（Minds）」管理嘅星際後稀缺文明。馬斯克借《文化》系列說明生物智能同數位超級智能之間嘅巨大規模差距，並指出即使 AI 遠超人類，人類依然具備作為「後備防線」同文明根基嘅獨特價值。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-cyan-300/90">
+                        <span>Core Theme: AI Coexistence & Guardrails</span>
+                        <span>核心命題：人機共存與後備防線</span>
+                    </div>
+                </div>
+
+                <!-- Book 2: Foundation -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                Isaac Asimov
+                            </span>
+                            <span class="text-xs text-slate-400 font-mono">Timestamp 16:24</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">Foundation</h3>
+                        <h4 class="text-base font-semibold text-amber-300 mb-4">《基地》系列</h4>
+
+                        <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                            <p class="lang-en">
+                                Inspired by the fall of the Roman Empire, Asimov's <em>Foundation</em> centers on preserving the sum of human knowledge in an "Encyclopedia Galactica" to shorten a coming dark age from 30,000 years to 1,000. Musk applies this directly to backing up humanity's knowledge on the Moon, Mars, and deep space.
+                            </p>
+                            <p class="lang-zh">
+                                受羅馬帝國衰落啟發，阿西莫夫喺《基地》提出編纂《銀河百科全書》保存人類知識，將長達三萬年嘅文明黑暗時代縮短至一千年。馬斯克以此比喻將人類知識備份到月球、火星同深空，確保文明火種唔會熄滅。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-amber-300/90">
+                        <span>Core Theme: Civilizational Backup</span>
+                        <span>核心命題：文明備份與縮短黑暗時代</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE MARS TIME CAPSULE PROMPT -->
+        <section id="mars-capsule" class="scroll-mt-24">
+            <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-slate-900/90 via-[#0F172A] to-amber-950/25 border border-amber-500/30 shadow-2xl relative overflow-hidden">
+                <!-- Subtle Mars Orbit Graphic -->
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-gradient-to-br from-amber-500/20 to-red-600/10 blur-2xl pointer-events-none"></div>
+
+                <div class="relative max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-4">
+                        <span>🚀 INTERACTIVE THOUGHT EXPERIMENT • 互動思考實驗</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug mb-2 lang-en">
+                        If you could send only ONE thing to Mars to help future humans rebuild civilization, what would you choose?
+                    </h2>
+                    <h3 class="text-xl sm:text-2xl font-bold text-amber-300 leading-snug mb-6 lang-zh">
+                        如果只可以揀一樣嘢送去火星，留畀未來嘅人重建文明，你會揀咩？
+                    </h3>
+
+                    <!-- Preset Quick-Select Chips -->
+                    <div class="mb-5">
+                        <p class="text-xs uppercase tracking-wider text-slate-400 mb-2.5">Quick Presets / 快速選擇靈感：</p>
+                        <div class="flex flex-wrap gap-2" id="preset-chips">
+                            <button type="button" onclick="selectPreset('Offline Wikipedia & Open-Source Science Archive / 離線版維基百科與開源科學資料庫', 'Contains foundational physics, medicine, engineering, and agriculture to bootstrap technology. / 涵蓋基礎物理、醫學、工程與農業知識，快速重建科技樹。')"
+                                class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-amber-500/20 text-slate-200 hover:text-amber-200 border border-white/10 hover:border-amber-400/40 transition">
+                                📚 Offline Wikipedia & Science
+                            </button>
+                            <button type="button" onclick="selectPreset('Global Seed Vault & Botanical DNA / 全球種子庫與植物基因樣本', 'Preserves Earth’s biodiversity and agricultural resilience for terraforming and food security. / 保存地球生物多樣性與農作物基因，確保糧食安全。')"
+                                class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-amber-500/20 text-slate-200 hover:text-amber-200 border border-white/10 hover:border-amber-400/40 transition">
+                                🌱 Global Seed Vault / 種子庫
+                            </button>
+                            <button type="button" onclick="selectPreset('Sacred Texts & Philosophy Anthology / 人類宗教經典與哲學選集', 'Guides ethics, meaning, and moral guardrails so future humans remember why civilization matters. / 提供倫理與生命意義嘅指引，避免重蹈歷史覆轍。')"
+                                class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-amber-500/20 text-slate-200 hover:text-amber-200 border border-white/10 hover:border-amber-400/40 transition">
+                                📜 Sacred Texts & Philosophy / 宗教與哲學經典
+                            </button>
+                            <button type="button" onclick="selectPreset('World Music, Art & Literature Archive / 世界音樂、藝術與文學典藏', 'Preserves human soul, creativity, and emotional heritage beyond pure survival mechanics. / 保留人類嘅靈魂、創造力與情感記憶，唔止係冷冰冰嘅技術。')"
+                                class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-amber-500/20 text-slate-200 hover:text-amber-200 border border-white/10 hover:border-amber-400/40 transition">
+                                🎻 Art, Music & Literature / 藝術與音樂
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Submission Form -->
+                    <form id="capsule-form" onsubmit="addCapsuleItem(event)" class="space-y-3 bg-slate-950/60 p-4 sm:p-5 rounded-2xl border border-white/10">
+                        <div>
+                            <label for="capsule-item" class="block text-xs font-medium text-slate-300 mb-1">Your Mars Capsule Payload / 你揀嘅物件或知識：</label>
+                            <input type="text" id="capsule-item" required maxlength="120"
+                                placeholder="e.g., A solar-powered archive of human engineering & philosophy / 例如：太陽能人類工程與哲學檔案庫"
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                        <div>
+                            <label for="capsule-reason" class="block text-xs font-medium text-slate-300 mb-1">Why is this essential to rebuild civilization? / 點解揀呢樣嘢？</label>
+                            <textarea id="capsule-reason" rows="2" required maxlength="260"
+                                placeholder="Share your reasoning... / 寫低你嘅原因..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"></textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <span id="form-feedback" class="text-xs text-emerald-400 hidden">✓ Added to Mars Payload Manifest! / 已加入火星時間囊清單！</span>
+                            <button type="submit"
+                                class="ml-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-amber-500 to-cyan-500 hover:from-amber-400 hover:to-cyan-400 text-slate-950 shadow-md transition cursor-pointer">
+                                Launch to Mars Capsule 🚀 / 送上火星
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Community / Sample Capsule Manifest Board -->
+                <div class="mt-8 pt-6 border-t border-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                            Mars Civilization Backup Manifest / 火星文明備份清單
+                        </h4>
+                        <span id="capsule-count" class="text-xs font-mono text-slate-400">4 Payloads</span>
+                    </div>
+
+                    <div id="capsule-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-[#04060B] py-10 px-4 sm:px-6 text-center text-xs text-slate-400">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <div class="font-serif text-sm tracking-widest text-amber-300/90">GOD CODED • EPISODE 01</div>
+            <p>
+                Original Interview produced by <strong class="text-slate-200">Tablet Studios</strong>, hosted by <strong class="text-slate-200">Liel Leibovitz</strong> with <strong class="text-slate-200">Elon Musk</strong>. Premiered December 1, 2026.
+            </p>
+            <p class="text-slate-500">
+                原訪談由 Tablet Studios 製作，Liel Leibovitz 主持，2026年12月1日首播。
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-4">
+                <a href="https://www.youtube.com/watch?v=-c2zvob2TN0" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">YouTube Link 1 (-c2zvob2TN0)</a>
+                <span>•</span>
+                <a href="https://www.youtube.com/watch?v=PHiuLHQmDtQ" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">YouTube Link 2 (PHiuLHQmDtQ)</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DATA & INTERACTIVITY -->
+    <script>
+        // 1. Episode Chapter Timeline Data
+        const chaptersData = [
+            {
+                time: "00:00",
+                seconds: 0,
+                titleEn: "What is the Meaning of Life?",
+                titleZh: "生命嘅意義係咩？",
+                tagsEn: ["Existential Crisis", "Consciousness", "Tesla & SpaceX"],
+                tagsZh: ["童年存在危機", "擴大人類意識", "Tesla／SpaceX"],
+                summaryEn: "Musk reflects on his childhood existential crisis—reading religious and philosophical texts to understand why we exist. He concludes that the most meaningful goal is to expand the scope and scale of human consciousness so we can ask better questions about the universe, which directly drives the missions of Tesla and SpaceX.",
+                summaryZh: "馬斯克回顧童年時期嘅存在主義危機，透過閱讀宗教與哲學典籍尋找生命意義。佢最終領悟到：擴大人類意識嘅範圍與規模，先可以向宇宙提出更好嘅問題——呢個核心信念正正係創立 Tesla 同 SpaceX 嘅根本動力。"
+            },
+            {
+                time: "03:47",
+                seconds: 227,
+                titleEn: "Are We Living in a Simulation?",
+                titleZh: "我哋會唔會活喺模擬世界？",
+                tagsEn: ["Video Game Evolution", "Brain in a Vat", "Simulation Hypothesis"],
+                tagsZh: ["遊戲演變", "感官電訊號", "缸中之腦"],
+                summaryEn: "Tracing the trajectory from Pong to photorealistic virtual worlds, Musk explores the Simulation Hypothesis. Drawing on the 'Brain in a Vat' thought experiment, he notes that all human perception is ultimately just electrical signals interpreted by the brain—making a simulated reality indistinguishable from base reality.",
+                summaryZh: "由早期簡單嘅電子遊戲演進到今日逼真嘅虛擬世界，馬斯克剖析「模擬假說（Simulation Hypothesis）」。佢以「缸中之腦」做比喻，指出人類所有感官體驗本質上都係大腦接收嘅電訊號，如果技術足夠成熟，模擬世界同真實世界將難以分辨。"
+            },
+            {
+                time: "07:12",
+                seconds: 432,
+                titleEn: "Why Did Musk Co-Found OpenAI?",
+                titleZh: "馬斯克點解參與創立 OpenAI？",
+                tagsEn: ["AI Safety", "Larry Page Debate", "Digital God"],
+                tagsZh: ["AI 安全", "Larry Page 分歧", "數位神"],
+                summaryEn: "Musk recounts his philosophical rift with Google co-founder Larry Page over AI safety. Concerned that Page was overly optimistic about ushering in a 'Digital God' without sufficient safeguards, Musk co-founded OpenAI as an open, safety-focused counterweight to ensure artificial intelligence benefits humanity.",
+                summaryZh: "馬斯克回顧同 Google 共同創辦人 Larry Page 喺 AI 安全問題上嘅深刻分歧。當時佢認為 Larry Page 對創造「數位神（Digital God）」過於樂觀而忽視潛在危機，於是決定參與創立 OpenAI，希望以開放同安全為前提平衡科技巨頭嘅壟斷。"
+            },
+            {
+                time: "10:16",
+                seconds: 616,
+                titleEn: "\"What Defines Being Human?\" & Genetic Evolution",
+                titleZh: "「咩算係人？」同基因演化",
+                tagsEn: ["Human Identity", "Robotics", "DNA Boundaries"],
+                tagsZh: ["人類定義", "機械人", "DNA 界線"],
+                summaryEn: "As humanoid robots and AI grow more lifelike, what separates humans from machines? Musk examines biological evolution, DNA as biological code, and the unique nature of human consciousness and empathy versus silicon-based computation.",
+                summaryZh: "當人形機械人同人工智能越嚟越似人，究竟「咩算係人」？馬斯克由基因演化與 DNA 作為生物編碼嘅角度切入，探討人類生物意識、情感同矽基運算之間嘅本質界線。"
+            },
+            {
+                time: "13:02",
+                seconds: 782,
+                titleEn: "Humanity's Role Under Superintelligence",
+                titleZh: "超級智能下人類嘅角色",
+                tagsEn: ["Cognitive Scale Gap", "The Culture Series", "Human Guardrail"],
+                tagsZh: ["智能規模差距", "《文化》系列", "後備防線"],
+                summaryEn: "Comparing the vast gap between biological neurons and digital superintelligence, Musk references Iain M. Banks' sci-fi series 'The Culture.' Even in a future dominated by superintelligent AI, Musk argues humanity serves an irreplaceable role as a biological backup and grounding anchor.",
+                summaryZh: "面對生物智能同數位超級智能之間懸殊嘅規模差距，馬斯克引用科幻小說《文化》（The Culture）系列，指出即使未來 AI 嘅智力遠超人類，人類作為生物「後備防線」同文明根基依然具有無可取代嘅價值。"
+            },
+            {
+                time: "16:24",
+                seconds: 984,
+                titleEn: "Rebuilding Civilization If Knowledge Is Lost",
+                titleZh: "如果文明失去知識可以點重建？",
+                tagsEn: ["Fall of Rome", "Asimov's Foundation", "Mars & Deep Space Backup"],
+                tagsZh: ["避免黑暗時代", "備份到火星", "《基地》啟發"],
+                summaryEn: "Drawing parallels between the fall of the Roman Empire and Isaac Asimov's 'Foundation,' Musk emphasizes that civilizations are fragile. Backing up humanity's collective knowledge on the Moon, Mars, and deep space is essential to dramatically shorten any future Dark Ages.",
+                summaryZh: "由羅馬帝國衰落講到阿西莫夫嘅《基地》（Foundation），馬斯克強調人類文明其實非常脆弱。將累積落嚟嘅知識備份到月球、火星同深空，係為了喺地球遭遇災難時，大幅縮短未來可能出現嘅黑暗時代。"
+            }
+        ];
+
+        // 2. The 5 Core Questions Data
+        const fiveQuestionsData = [
+            {
+                num: "01",
+                qEn: "What is the meaning of life?",
+                qZh: "生命嘅意義係咩？",
+                aEn: "Starting from his childhood existential crisis, Musk explains that expanding the scope and scale of human consciousness—the core mission behind Tesla and SpaceX—enables us to understand the universe and ask the right questions.",
+                aZh: "馬斯克由童年嘅存在危機講起，解釋點解佢想擴大人類意識嘅範圍與規模，以及呢個諗法點樣直接促成 Tesla 同 SpaceX 嘅誕生。",
+                accent: "amber"
+            },
+            {
+                num: "02",
+                qEn: "Could we be living in a simulation?",
+                qZh: "我哋會唔會活喺模擬世界？",
+                aEn: "Tracing video game graphics from simple pixels to photorealism alongside the 'Brain in a Vat' analogy, Musk explains how sensory inputs are merely electrical signals—making the Simulation Hypothesis logically compelling.",
+                aZh: "由電子遊戲嘅畫質演進講到「缸中之腦」，馬斯克用感官接收電訊號做比喻，解釋佢點樣理解模擬假說（Simulation Hypothesis）。",
+                accent: "cyan"
+            },
+            {
+                num: "03",
+                qEn: "Why did Elon Musk co-found OpenAI?",
+                qZh: "馬斯克點解參與創立 OpenAI？",
+                aEn: "Musk recalls his disagreement with Google co-founder Larry Page regarding AI safety and the creation of a 'Digital God,' prompting Musk to help launch OpenAI as a safety-conscious counterbalance.",
+                aZh: "佢回顧同 Google 共同創辦人 Larry Page 喺 AI 安全上嘅分歧，以及佢當時點睇「數位神」同人工智慧對人類嘅潛在風險。",
+                accent: "amber"
+            },
+            {
+                num: "04",
+                qEn: "When AI is smarter than humans, what role remains for us?",
+                qZh: "當 AI 比人類更聰明，人類仲有咩角色？",
+                aEn: "Referencing digital superintelligence and Iain M. Banks' 'The Culture,' Musk highlights humanity's enduring value as a biological backup, consciousness anchor, and guardrail for civilization.",
+                aZh: "由數位超級智能講到科幻小說《文化》（The Culture），馬斯克談到人類作為生物「後備防線」與文明根基嘅獨特價值。",
+                accent: "cyan"
+            },
+            {
+                num: "05",
+                qEn: "If civilization loses its accumulated knowledge, how can we rebuild?",
+                qZh: "如果文明失去累積落嚟嘅知識，可以點重建？",
+                aEn: "Inspired by the fall of Rome and Asimov's 'Foundation,' Musk advocates backing up human knowledge on the Moon, Mars, and deep space to shorten any future Dark Ages.",
+                aZh: "由羅馬帝國衰落講到《基地》（Foundation），馬斯克提出將知識備份到月球、火星同深空，希望縮短未來可能出現嘅黑暗時代。",
+                accent: "amber",
+                fullWidth: true
+            }
+        ];
+
+        // 3. Initial Mars Capsule Community Items
+        let capsuleItems = [
+            {
+                item: "Offline Wikipedia & Open-Source Engineering Archive / 離線維基百科與開源工程檔案庫",
+                reason: "Directly inspired by Asimov's Encyclopedia Galactica—gives future settlers physics, medicine, and metallurgy from day one. / 受《基地》啟發，令未來人類第一日就擁有物理、醫學同冶金技術。",
+                author: "Foundation Archivist"
+            },
+            {
+                item: "Global Seed Vault & Soil Microbiome Kit / 全球種子庫與土壤微生物樣本",
+                reason: "Technology means nothing without self-sustaining food and biosphere life on Mars. / 冇可持續嘅糧食同生態圈，再高深嘅科技都無法令文明延續。",
+                author: "Terraforming Pioneer"
+            },
+            {
+                item: "Humanity's Religious, Philosophical & Ethical Classics / 人類宗教、哲學與倫理經典",
+                reason: "As God Coded explores, ancient wisdom teaches us how to wield powerful technology without destroying ourselves. / 正如節目探討，古老智慧教識我哋點樣駕馭強大科技而唔會自我毀滅。",
+                author: "Philosopher Explorer"
+            },
+            {
+                item: "Golden Record of World Music, Art & Literature / 世界音樂、藝術與文學金唱片",
+                reason: "Survival is just the baseline; art and music remind future humans what it feels like to be alive. / 生存只係底線，藝術同音樂先可以提醒未來嘅人「活著」嘅溫度。",
+                author: "Starlight Curator"
+            }
+        ];
+
+        // Render Timeline Chapters
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = chaptersData.map((ch, idx) => `
+                <div class="relative pl-6 sm:pl-8 group">
+                    <!-- Timeline Node Dot -->
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-[#06080F] border-2 border-amber-400 group-hover:bg-amber-400 group-hover:scale-125 transition-all"></span>
+
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleChapter(${idx})"
+                            class="w-full text-left p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer focus:outline-none">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="px-3 py-1 rounded-lg font-mono text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                    ${ch.time}
+                                </span>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-bold text-white lang-en">${ch.titleEn}</h3>
+                                    <h4 class="text-sm sm:text-base font-semibold text-amber-200/95 lang-zh">${ch.titleZh}</h4>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 self-end sm:self-center">
+                                <a href="https://www.youtube.com/watch?v=-c2zvob2TN0&t=${ch.seconds}s" target="_blank" rel="noopener noreferrer"
+                                   onclick="event.stopPropagation()"
+                                   class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-cyan-500/10 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
+                                    ▶ Jump ${ch.time}
+                                </a>
+                                <svg id="chevron-${idx}" class="w-5 h-5 text-slate-400 transform rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </button>
+
+                        <!-- Expandable Content (Open by default for immediate readability) -->
+                        <div id="chapter-body-${idx}" class="px-5 sm:px-6 pb-6 pt-1 border-t border-white/5">
+                            <div class="flex flex-wrap gap-1.5 mb-3 mt-2">
+                                ${ch.tagsEn.map(t => `<span class="lang-en px-2.5 py-0.5 rounded-md text-[11px] bg-slate-800/90 text-slate-300 border border-white/5">#${t}</span>`).join('')}
+                                ${ch.tagsZh.map(t => `<span class="lang-zh px-2.5 py-0.5 rounded-md text-[11px] bg-amber-950/40 text-amber-200/90 border border-amber-500/20">#${t}</span>`).join('')}
+                            </div>
+                            <div class="bilingual-grid text-sm text-slate-300 leading-relaxed">
+                                <p class="lang-en">${ch.summaryEn}</p>
+                                <p class="lang-zh bilingual-divider">${ch.summaryZh}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleChapter(idx) {
+            const body = document.getElementById(`chapter-body-${idx}`);
+            const chevron = document.getElementById(`chevron-${idx}`);
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        function toggleAllChapters(expand) {
+            chaptersData.forEach((_, idx) => {
+                const body = document.getElementById(`chapter-body-${idx}`);
+                const chevron = document.getElementById(`chevron-${idx}`);
+                if (expand) {
+                    body.classList.remove('hidden');
+                    chevron.classList.add('rotate-180');
+                } else {
+                    body.classList.add('hidden');
+                    chevron.classList.remove('rotate-180');
+                }
+            });
+        }
+
+        // Render 5 Core Questions
+        function renderFiveQuestions() {
+            const grid = document.getElementById('questions-grid');
+            grid.innerHTML = fiveQuestionsData.map((q) => {
+                const isCyber = q.accent === 'cyan';
+                const badgeClass = isCyber
+                    ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+                const hoverClass = isCyber ? 'cyber-border' : '';
+                const spanClass = q.fullWidth ? 'md:col-span-2' : '';
+
+                return `
+                    <div class="glass-card ${hoverClass} ${spanClass} rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold border ${badgeClass}">
+                                    Q${q.num}
+                                </span>
+                                <span class="text-xs text-slate-400 uppercase tracking-wider">Core Inquiry</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1 lang-en">${q.qEn}</h3>
+                            <h4 class="text-base font-bold ${isCyber ? 'text-cyan-300' : 'text-amber-300'} mb-3 lang-zh">${q.qZh}</h4>
+                            <div class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                <p class="lang-en">${q.aEn}</p>
+                                <p class="lang-zh">${q.aZh}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Mars Capsule List
+        function renderCapsuleList() {
+            const list = document.getElementById('capsule-list');
+            const count = document.getElementById('capsule-count');
+            count.textContent = `${capsuleItems.length} Payloads`;
+
+            list.innerHTML = capsuleItems.map((entry) => `
+                <div class="p-4 rounded-2xl bg-slate-900/80 border border-white/10 hover:border-amber-400/30 transition">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <h5 class="text-sm font-bold text-amber-200 leading-snug">${escapeHTML(entry.item)}</h5>
+                        <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 text-slate-400">${escapeHTML(entry.author)}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(entry.reason)}</p>
+                </div>
+            `).join('');
+        }
+
+        // Select Preset into Mars Form
+        function selectPreset(itemText, reasonText) {
+            const itemInput = document.getElementById('capsule-item');
+            const reasonInput = document.getElementById('capsule-reason');
+            itemInput.value = itemText;
+            reasonInput.value = reasonText;
+            itemInput.focus();
+        }
+
+        // Handle Custom Mars Capsule Submission
+        function addCapsuleItem(event) {
+            event.preventDefault();
+            const itemInput = document.getElementById('capsule-item');
+            const reasonInput = document.getElementById('capsule-reason');
+            const feedback = document.getElementById('form-feedback');
+
+            const itemVal = itemInput.value.trim();
+            const reasonVal = reasonInput.value.trim();
+            if (!itemVal || !reasonVal) return;
+
+            capsuleItems.unshift({
+                item: itemVal,
+                reason: reasonVal,
+                author: "You • 你的選擇"
+            });
+
+            renderCapsuleList();
+            itemInput.value = '';
+            reasonInput.value = '';
+
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 3500);
+        }
+
+        // Language Toggle Handler
+        function setLanguage(mode) {
+            document.body.setAttribute('data-lang', mode);
+            const modes = ['both', 'en', 'zh'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`btn-${m}`);
+                if (m === mode) {
+                    btn.className = 'lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-amber-500/25 to-cyan-500/25 text-white border border-amber-400/40 shadow-sm';
+                } else {
+                    btn.className = 'lang-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
+                }
+            });
+        }
+
+        // Utility: Escape HTML to prevent XSS in user inputs
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            renderFiveQuestions();
+            renderCapsuleList();
+        });
+    </script>
+</body>
+</html>
