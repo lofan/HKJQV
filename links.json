@@ -39,7 +39,7 @@
 
     { "name": "Yolo街", "url": "https://lofan.github.io/HKJQV/yologuy.html", "cat": "科技知識" },
     { "name": "Software Architecture", "url": "https://lofan.github.io/HKJQV/software_architecture_reading_roadmap.html", "cat": "科技知識" },
-    { "name": "文恩澄", "url": "https://lofan.github.io/HKJQV/RannesMan.html", "cat": "科技知識" },
+    
     { "name": "All-In Podcast", "url": "https://lofan.github.io/HKJQV/allinpodcast.html", "cat": "科技知識" },
     { "name": "An IT A", "url": "https://lofan.github.io/HKJQV/Anita.html", "cat": "科技知識" },
     { "name": "哈佛姐夢遊矽谷", "url": "https://lofan.github.io/HKJQV/aliceins.html", "cat": "科技知識" },
@@ -112,6 +112,8 @@
     { "name": "劉奕酉 | 良師奕酉", "url": "https://lofan.github.io/HKJQV/goodyiyou.html", "cat": "讀書會與好書" },
 
     { "name": "ChatGPT Tutorials - Learn ChatGPT Today", "url": "https://lofan.github.io/HKJQV/learnchatgpttoday.html", "cat": "AI" },
+    { "name": "The TECH girl", "url": "https://lofan.github.io/HKJQV/thetechgirl.html", "cat": "AI" },
+    { "name": "文恩澄", "url": "https://lofan.github.io/HKJQV/RannesMan.html", "cat": "AI" },
     
     { "name": "冥想引導", "url": "https://lofan.github.io/HKJQV/mediationmantra.html", "cat": "身心靈" },
     { "name": "身心症丨廣東話", "url": "https://lofan.github.io/HKJQV/psychosomatic.html", "cat": "身心靈" },
