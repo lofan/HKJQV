@@ -110,6 +110,8 @@
     { "name": "今天讀這本", "url": "https://lofan.github.io/HKJQV/readingtodayhk.html", "cat": "讀書會與好書" },
     { "name": "N9 BookReviews", "url": "https://lofan.github.io/HKJQV/n9bookreviews.html", "cat": "讀書會與好書" },
     { "name": "劉奕酉 | 良師奕酉", "url": "https://lofan.github.io/HKJQV/goodyiyou.html", "cat": "讀書會與好書" },
+
+    { "name": "ChatGPT Tutorials - Learn ChatGPT Today", "url": "https://lofan.github.io/HKJQV/learnchatgpttoday.html", "cat": "AI" },
     
     { "name": "冥想引導", "url": "https://lofan.github.io/HKJQV/mediationmantra.html", "cat": "身心靈" },
     { "name": "身心症丨廣東話", "url": "https://lofan.github.io/HKJQV/psychosomatic.html", "cat": "身心靈" },
