@@ -110,6 +110,7 @@
     { "name": "今天讀這本", "url": "https://lofan.github.io/HKJQV/readingtodayhk.html", "cat": "讀書會與好書" },
     { "name": "N9 BookReviews", "url": "https://lofan.github.io/HKJQV/n9bookreviews.html", "cat": "讀書會與好書" },
     { "name": "劉奕酉 | 良師奕酉", "url": "https://lofan.github.io/HKJQV/goodyiyou.html", "cat": "讀書會與好書" },
+    { "name": "8分鐘一本書 · 書豪  |  廣東話傾好書與人生", "url": "https://lofan.github.io/HKJQV/8minbook.html", "cat": "讀書會與好書" },
 
     { "name": "ChatGPT Tutorials - Learn ChatGPT Today", "url": "https://lofan.github.io/HKJQV/learnchatgpttoday.html", "cat": "AI" },
     { "name": "The TECH girl", "url": "https://lofan.github.io/HKJQV/thetechgirl.html", "cat": "AI" },
