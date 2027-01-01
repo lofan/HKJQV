@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Repo Engineering Stack Hub | 工程師武器庫導航</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            canvas: '#0f172a',
+            surface: '#1e293b',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle scrollbar styling for dark mode */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-[#0f172a] text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Top Header & Search Section -->
+  <header class="sticky top-0 z-30 bg-[#0f172a]/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand / Title -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white shadow-lg shadow-indigo-500/20">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </span>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                Full-Stack &amp; Systems Hub
+                <span class="text-slate-400 font-normal text-sm sm:text-base ml-1.5 hidden sm:inline">工程師武器庫導航</span>
+              </h1>
+              <p class="text-xs text-slate-400">
+                10 curated GitHub repositories across 5 engineering layers · 涵蓋底層、數據、AI、測試、終端與離線同步
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80 lg:w-96">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search repo, tag, layer, or 關鍵字..."
+            autocomplete="off"
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#1e293b] border border-slate-700/80 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-500 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700/70 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Layer Filter Pills -->
+      <div id="filterTabs" class="mt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <!-- Status Row -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+      <div id="resultCount" class="font-medium text-slate-300">Showing 10 of 10 repositories</div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Core Value / 核心價值
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span> Watch-out / 避坑位
+        </span>
+      </div>
+    </div>
+
+    <!-- Repository Card Grid -->
+    <section id="repoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Cards rendered dynamically by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden rounded-2xl bg-[#1e293b]/70 border border-slate-800 p-10 text-center">
+      <p class="text-slate-300 font-medium text-base">No matching repositories found · 搵唔到相關 Repo</p>
+      <p class="text-slate-400 text-sm mt-1">Try clearing your search or switching to "All".</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition"
+      >
+        Reset Filters · 重設篩選
+      </button>
+    </div>
+
+    <!-- Toggleable Pairing Loops / 實戰閉環 Section -->
+    <section class="rounded-2xl bg-[#1e293b]/80 border border-slate-700/70 overflow-hidden shadow-lg shadow-black/20">
+      <button
+        id="toggleLoopsBtn"
+        type="button"
+        aria-expanded="true"
+        class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-slate-800/60 transition"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-white">
+              Pairing Loops · 實戰閉環
+            </h2>
+            <p class="text-xs text-slate-400">
+              How to combine these repos without falling into tutorial hell · 兩個最實用嘅組合玩法
+            </p>
+          </div>
+        </div>
+        <svg id="loopsChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="loopsContent" class="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-700/60 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Loop 1: Weekend Product / AI Prototype Loop -->
+        <div class="rounded-xl bg-[#0f172a]/70 border border-indigo-500/25 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              Loop 1 · 產品 / AI 原型閉環
+            </span>
+            <span class="text-xs text-slate-400 font-mono">Weekend Build</span>
+          </div>
+          <h3 class="text-sm font-semibold text-white">Weekend Product / AI Prototype Loop</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Pick a small scoped spec from <strong class="text-white">app-ideas</strong>, plug in live data via <strong class="text-white">public-apis</strong>, add a focused RAG or summarization workflow from <strong class="text-white">awesome-llm-apps</strong>, and lock critical paths with <strong class="text-white">vitest</strong> + <strong class="text-white">playwright</strong>.
+          </p>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            用 <span class="text-slate-200">app-ideas</span> 揀一個細題目 → 駁一條 <span class="text-slate-200">public-apis</span> → 睇 <span class="text-slate-200">awesome-llm-apps</span> 加一個細嘅 RAG 或總結功能 → 用 <span class="text-slate-200">vitest</span> + <span class="text-slate-200">playwright</span> 寫幾條核心測試。
+          </p>
+        </div>
+
+        <!-- Loop 2: Hardcore Engineering Loop -->
+        <div class="rounded-xl bg-[#0f172a]/70 border border-emerald-500/25 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Loop 2 · 硬核工程閉環
+            </span>
+            <span class="text-xs text-slate-400 font-mono">Deep Mastery</span>
+          </div>
+          <h3 class="text-sm font-semibold text-white">Hardcore Engineering Loop</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Study one architecture concept in <strong class="text-white">system-design-primer</strong>, build a minimal primitive via <strong class="text-white">build-your-own-x</strong>, explore offline CRDT state with <strong class="text-white">yjs</strong>, and wrap operational controls inside a <strong class="text-white">bubbletea</strong> TUI.
+          </p>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            喺 <span class="text-slate-200">system-design-primer</span> 睇一個主題（例如快取或訊息佇列）→ 去 <span class="text-slate-200">build-your-own-x</span> 搵個迷你版親手寫 → 加本地儲存／同步概念就睇 <span class="text-slate-200">yjs</span> → 順手用 <span class="text-slate-200">bubbletea</span> 整返個簡單 CLI/TUI 監控面板。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
+    Zero build step · Single-file Tailwind CSS + Vanilla JS navigation hub
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl shadow-black/40"
+  >
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">URL copied!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    /**
+     * Layer metadata for filter tabs and badge styling.
+     */
+    const LAYERS = [
+      { id: 'all', label: 'All', sub: '全部 (10)' },
+      { id: 1, label: 'Layer 1: Foundations', sub: '底層與架構', badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+      { id: 2, label: 'Layer 2: Specs & Data', sub: '靈感與數據', badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30' },
+      { id: 3, label: 'Layer 3: AI & Agents', sub: 'AI 與 Agent', badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30' },
+      { id: 4, label: 'Layer 4: Testing', sub: '測試驗收', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+      { id: 5, label: 'Layer 5: TUI & Local-First', sub: '終端與離線', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+    ];
+
+    /**
+     * Complete dataset of the 10 curated GitHub repositories with bilingual descriptions.
+     */
+    const REPOS = [
+      {
+        id: 1,
+        owner: 'codecrafters-io',
+        name: 'build-your-own-x',
+        url: 'https://github.com/codecrafters-io/build-your-own-x',
+        layer: 1,
+        tags: ['systems', 'git', 'docker', 'database', 'internals', '親手造輪子'],
+        summaryEn: 'Build Git, Docker, databases, interpreters, and HTTP servers from scratch.',
+        summaryYue: '由零開始自己寫迷你版 Git、Docker、資料庫同直譯器，徹底打破底層黑盒。',
+        valueEn: 'Builds deep systems intuition by implementing primitives instead of only memorizing concepts.',
+        valueYue: '幫你打破「黑盒恐懼」，親手寫過一次 B-tree、WAL 或 namespace，理解深度完全唔同。',
+        caveatEn: 'Curated links with no unified test harness; pick tiny scoped builds to avoid burnout.',
+        caveatYue: '只係連結合集，冇統一測試套件；揀項目要夠細，唔好一嚟就想寫完整 DB。',
+      },
+      {
+        id: 2,
+        owner: 'donnemartin',
+        name: 'system-design-primer',
+        url: 'https://github.com/donnemartin/system-design-primer',
+        layer: 1,
+        tags: ['architecture', 'distributed', 'caching', 'sharding', 'queues', '系統設計'],
+        summaryEn: 'Distributed architecture guide covering caching, replication, sharding, and queues.',
+        summaryYue: '涵蓋快取、分片、消息佇列、負載均衡同一致性取捨嘅分散式系統設計指南。',
+        valueEn: 'Bridges single-machine internals to large-scale distributed architecture trade-offs.',
+        valueYue: '幫你將單機原理拉高去分散式視角，學識點樣喺性能、成本同一致性之間做取捨。',
+        caveatEn: 'Theory and interview-oriented; pair each concept with a small runnable prototype.',
+        caveatYue: '偏向面試同理論框架，淨係睇好易眼高手低，最好每睇完一個概念就寫個迷你原型。',
+      },
+      {
+        id: 3,
+        owner: 'florinpop17',
+        name: 'app-ideas',
+        url: 'https://github.com/florinpop17/app-ideas',
+        layer: 2,
+        tags: ['specs', 'user-stories', 'crud', 'ui', 'portfolio', '產品規格'],
+        summaryEn: 'Tiered app ideas (Beginner to Advanced) complete with user stories and bonus features.',
+        summaryYue: '分晒 Tier 1–3 難度嘅應用題目，附帶現成 User Stories 同功能要求。',
+        valueEn: 'Saves brainstorming effort so you can jump straight into scoping UI/UX and CRUD flows.',
+        valueYue: '省返「諗要做咩」嘅腦力，直接練習拆解需求、設計介面同做 CRUD 流程。',
+        caveatEn: 'Light on security, deployment, monitoring, and retry/error-handling concerns.',
+        caveatYue: '幾乎唔會提安全性、部署、監控同錯誤重試，上線級細節要自己補返。',
+      },
+      {
+        id: 4,
+        owner: 'public-apis',
+        name: 'public-apis',
+        url: 'https://github.com/public-apis/public-apis',
+        layer: 2,
+        tags: ['api', 'data', 'rest', 'webhooks', 'prototyping', '免費數據'],
+        summaryEn: 'Massive directory of free public APIs for weather, finance, news, maps, and more.',
+        summaryYue: '海量免費公開 API 目錄，涵蓋天氣、財經、新聞、地圖等真實數據源。',
+        valueEn: 'Lets you skip mock JSON and practice real API integration, rate limits, and caching.',
+        valueYue: '唔使再寫假 JSON，即刻接到真實數據，練晒 API 串接、限流同快取處理。',
+        caveatEn: 'Free APIs change terms, require keys, or go offline—always test with curl first.',
+        caveatYue: '好多免費 API 會改條款、要註冊 Key 甚至死 link，動工前一定要先用 curl 測一次。',
+      },
+      {
+        id: 5,
+        owner: 'practical-tutorials',
+        name: 'project-based-learning',
+        url: 'https://github.com/practical-tutorials/project-based-learning',
+        layer: 2,
+        tags: ['tutorials', 'hands-on', 'languages', 'guided', '跟做教學'],
+        summaryEn: 'Curated list of hands-on, project-based tutorials organized by programming language.',
+        summaryYue: '按程式語言分類嘅實戰教學合集，啱晒邊做邊學、快速建立手感。',
+        valueEn: 'Ideal for picking up a new language or framework through guided end-to-end builds.',
+        valueYue: '想學新語言或熟練某個框架，跟住有步驟嘅項目做最容易建立肌肉記憶。',
+        caveatEn: 'Some external links are older; double-check dependency versions before starting.',
+        caveatYue: '入面唔少外部教學已經有返咁上下歷史，記住睇清套件版本免得卡喺環境報錯。',
+      },
+      {
+        id: 6,
+        owner: 'Shubhamsaboo',
+        name: 'awesome-llm-apps',
+        url: 'https://github.com/Shubhamsaboo/awesome-llm-apps',
+        layer: 3,
+        tags: ['ai', 'llm', 'rag', 'agents', 'tool-calling', '人工智能'],
+        summaryEn: '100+ practical AI agent, RAG pipeline, tool-calling, and memory workflow examples.',
+        summaryYue: '100+ AI Agent、RAG 檢索、Tool Calling 同多步驟工作流嘅實戰範例。',
+        valueEn: 'Moves beyond basic chatbots into real retrieval, orchestration, and agent patterns.',
+        valueYue: '唔再停留喺簡單問答 chatbot，直接睇人點寫檢索、工具呼叫同記憶管理。',
+        caveatEn: 'LLM SDKs churn fast; borrow the architecture patterns and add your own evals.',
+        caveatYue: 'AI 生態同 SDK 更新極快，抄架構思維就好，記得自己加返評估（eval）同防呆。',
+      },
+      {
+        id: 7,
+        owner: 'vitest-dev',
+        name: 'vitest',
+        url: 'https://github.com/vitest-dev/vitest',
+        layer: 4,
+        tags: ['testing', 'unit-test', 'typescript', 'vite', 'watch-mode', '單元測試'],
+        summaryEn: 'Blazing-fast Vite-native unit and type-level testing framework for JS/TS.',
+        summaryYue: '極速嘅單元與 TypeScript 類型測試框架，支援 watch mode 即時反饋。',
+        valueEn: 'Instant watch-mode feedback ensures refactors never silently break logic or types.',
+        valueYue: '開發時開住 watch mode，改完即刻知有冇改壞邏輯同類型，比傳統工具爽快得多。',
+        caveatEn: 'Best suited for JS/TS/Vite stacks; use pytest or go test for Python/Go backends.',
+        caveatYue: '最啱 JS/TS/Vite 生態；寫 Python 或 Go 就轉返用 pytest 或 go test。',
+      },
+      {
+        id: 8,
+        owner: 'microsoft',
+        name: 'playwright',
+        url: 'https://github.com/microsoft/playwright',
+        layer: 4,
+        tags: ['testing', 'e2e', 'browser', 'automation', 'traces', '端對端測試'],
+        summaryEn: 'Reliable cross-browser end-to-end testing, network interception, and trace debugging.',
+        summaryYue: '模擬真實瀏覽器操作嘅端對端測試工具，支援網絡攔截同 trace 除錯。',
+        valueEn: 'Verifies real user flows across browsers and generates rich traces for flaky bugs.',
+        valueYue: '模擬真人撳掣並留低 trace，非常適合驗證核心業務流程同做瀏覽器自動化。',
+        caveatEn: 'Browser suites are heavier in CI; reserve E2E for critical paths only.',
+        caveatYue: 'CI 行瀏覽器測試比較慢，千祈唔好乜都用 E2E 測，核心流程測幾條就夠。',
+      },
+      {
+        id: 9,
+        owner: 'charmbracelet',
+        name: 'bubbletea',
+        url: 'https://github.com/charmbracelet/bubbletea',
+        layer: 5,
+        tags: ['cli', 'tui', 'go', 'elm-architecture', 'terminal', '終端介面'],
+        summaryEn: 'Go framework for building rich, stateful terminal user interfaces using Elm architecture.',
+        summaryYue: '基於 Go 語言同 Elm 架構嘅現代終端介面（TUI）框架。',
+        valueEn: 'Turns plain scripts, API clients, and agent runners into polished terminal apps.',
+        valueYue: '將枯燥腳本、API 工具或 Agent Runner 包裝成好似現代軟件咁嘅終端介面。',
+        caveatEn: 'Go-centric with an upfront learning curve for complex multi-pane state models.',
+        caveatYue: '要用 Go 寫，畫面太多分頁、狀態太複雜時，初期需要時間適應 Model/Update 設計。',
+      },
+      {
+        id: 10,
+        owner: 'yjs',
+        name: 'yjs',
+        url: 'https://github.com/yjs/yjs',
+        layer: 5,
+        tags: ['local-first', 'crdt', 'offline', 'sync', 'collaboration', '離線同步'],
+        summaryEn: 'CRDT shared types for offline-first editing, conflict-free merges, and P2P sync.',
+        summaryYue: '支援離線編輯、自動合併衝突同協作同步嘅 CRDT local-first 核心函式庫。',
+        valueEn: 'Enables responsive offline-capable notes, canvases, and collaborative tools.',
+        valueYue: '離線照改、上線自動合併唔撞車，極之適合做筆記、知識庫同協作工具。',
+        caveatEn: 'Solves conflict merges, but persistence (IndexedDB/SQLite) and auth are up to you.',
+        caveatYue: '幫你解決合併衝突，但數據點持久化同權限點管，依然要自己設計清楚。',
+      },
+    ];
+
+    // State
+    let activeLayer = 'all';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // DOM Elements
+    const filterTabsEl = document.getElementById('filterTabs');
+    const repoGridEl = document.getElementById('repoGrid');
+    const resultCountEl = document.getElementById('resultCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtnEl = document.getElementById('clearSearchBtn');
+    const resetFiltersBtnEl = document.getElementById('resetFiltersBtn');
+    const toggleLoopsBtnEl = document.getElementById('toggleLoopsBtn');
+    const loopsContentEl = document.getElementById('loopsContent');
+    const loopsChevronEl = document.getElementById('loopsChevron');
+    const toastEl = document.getElementById('toast');
+    const toastMessageEl = document.getElementById('toastMessage');
+
+    /**
+     * Find layer metadata by ID.
+     */
+    function getLayerMeta(layerId) {
+      return LAYERS.find((l) => l.id === layerId) || LAYERS[0];
+    }
+
+    /**
+     * Render layer filter tabs/pills.
+     */
+    function renderFilterTabs() {
+      filterTabsEl.innerHTML = LAYERS.map((layer) => {
+        const isActive = activeLayer === layer.id;
+        const activeClasses = isActive
+          ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-500/20'
+          : 'bg-[#1e293b]/80 text-slate-300 border-slate-700/80 hover:bg-slate-700/80 hover:text-white';
+        return `
+          <button
+            type="button"
+            data-layer="${layer.id}"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-medium transition ${activeClasses}"
+          >
+            <span>${layer.label}</span>
+            <span class="${isActive ? 'text-indigo-200' : 'text-slate-400'}">${layer.sub}</span>
+          </button>
+        `;
+      }).join('');
+
+      filterTabsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-layer');
+          activeLayer = val === 'all' ? 'all' : Number(val);
+          renderFilterTabs();
+          renderRepos();
+        });
+      });
+    }
+
+    /**
+     * Show a brief toast notification.
+     */
+    function showToast(message) {
+      toastMessageEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /**
+     * Copy URL to clipboard using document.execCommand('copy') for iframe compatibility.
+     */
+    function copyUrlToClipboard(url, repoName) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = url;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`Copied ${repoName} URL`);
+      } catch (err) {
+        showToast('Copy failed — please copy manually');
+      }
+    }
+
+    /**
+     * Render filtered repository cards.
+     */
+    function renderRepos() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = REPOS.filter((repo) => {
+        const matchesLayer = activeLayer === 'all' || repo.layer === activeLayer;
+        if (!matchesLayer) return false;
+        if (!q) return true;
+
+        const layerMeta = getLayerMeta(repo.layer);
+        const searchable = [
+          repo.owner,
+          repo.name,
+          `${repo.owner}/${repo.name}`,
+          repo.summaryEn,
+          repo.summaryYue,
+          repo.valueEn,
+          repo.valueYue,
+          repo.caveatEn,
+          repo.caveatYue,
+          layerMeta.label,
+          layerMeta.sub,
+          ...repo.tags,
+        ].join(' ').toLowerCase();
+
+        return searchable.includes(q);
+      });
+
+      resultCountEl.textContent = `Showing ${filtered.length} of ${REPOS.length} repositories`;
+
+      if (filtered.length === 0) {
+        repoGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      repoGridEl.innerHTML = filtered.map((repo) => {
+        const layerMeta = getLayerMeta(repo.layer);
+        return `
+          <article class="group flex flex-col rounded-2xl bg-[#1e293b] border border-slate-700/70 hover:border-indigo-500/60 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30">
+            <!-- Top Badge & Actions -->
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-[11px] font-medium ${layerMeta.badgeClass}">
+                L${repo.layer} · ${layerMeta.sub}
+              </span>
+              <span class="text-xs font-mono text-slate-500">#${String(repo.id).padStart(2, '0')}</span>
+            </div>
+
+            <!-- Repo Name Link -->
+            <div class="mt-3">
+              <a
+                href="${repo.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-base font-bold text-white group-hover:text-indigo-300 transition break-all"
+              >
+                <span class="text-slate-400 font-normal text-sm">${repo.owner}/</span>${repo.name}
+                <svg class="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Bilingual Summary -->
+            <div class="mt-2.5 space-y-1 text-xs leading-relaxed">
+              <p class="text-slate-200">${repo.summaryEn}</p>
+              <p class="text-slate-400">${repo.summaryYue}</p>
+            </div>
+
+            <!-- Core Value & Watch-out Boxes -->
+            <div class="mt-4 space-y-2.5 flex-1">
+              <div class="rounded-xl bg-emerald-500/5 border border-emerald-500/20 p-3 text-xs space-y-1">
+                <div class="font-semibold text-emerald-300 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Core Value · 核心價值
+                </div>
+                <p class="text-slate-300 leading-relaxed">${repo.valueEn}</p>
+                <p class="text-slate-400 leading-relaxed">${repo.valueYue}</p>
+              </div>
+
+              <div class="rounded-xl bg-amber-500/5 border border-amber-500/20 p-3 text-xs space-y-1">
+                <div class="font-semibold text-amber-300 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  Watch-out · 避坑位
+                </div>
+                <p class="text-slate-300 leading-relaxed">${repo.caveatEn}</p>
+                <p class="text-slate-400 leading-relaxed">${repo.caveatYue}</p>
+              </div>
+            </div>
+
+            <!-- Tags & Action Buttons -->
+            <div class="mt-4 pt-3.5 border-t border-slate-700/60 flex items-center justify-between gap-2">
+              <a
+                href="${repo.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-medium transition"
+              >
+                Open GitHub
+              </a>
+              <button
+                type="button"
+                data-copy-url="${repo.url}"
+                data-copy-name="${repo.name}"
+                class="copy-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy URL
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach copy button handlers
+      repoGridEl.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-copy-url');
+          const name = btn.getAttribute('data-copy-name');
+          copyUrlToClipboard(url, name);
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtnEl.classList.toggle('hidden', !searchQuery);
+      renderRepos();
+    });
+
+    clearSearchBtnEl.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      searchInputEl.focus();
+      renderRepos();
+    });
+
+    resetFiltersBtnEl.addEventListener('click', () => {
+      activeLayer = 'all';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      renderFilterTabs();
+      renderRepos();
+    });
+
+    toggleLoopsBtnEl.addEventListener('click', () => {
+      const isHidden = loopsContentEl.classList.toggle('hidden');
+      toggleLoopsBtnEl.setAttribute('aria-expanded', String(!isHidden));
+      loopsChevronEl.classList.toggle('rotate-180', !isHidden);
+    });
+
+    // Initial Render
+    renderFilterTabs();
+    renderRepos();
+  </script>
+</body>
+</html>
